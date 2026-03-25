@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance Tracker 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5F0;--surface:#FFFFFF;--surface2:#F0EDE7;--border:#E5E0D8;
+  --text:#1C1A17;--text-muted:#7A7268;--text-hint:#B0A898;
+  --accent:#2D6A4F;--accent-light:#D8EFDF;--accent-dark:#1B4332;
+  --gold:#C49A2A;--gold-light:#FBF4DC;--gold-dark:#8B6914;
+  --danger:#C13B3B;--danger-light:#FCEAEA;
+  --success:#2E7D52;--success-light:#E8F5EE;
+  --warning:#B07A1A;--warning-light:#FDF3DC;
+  --purple:#5B4FA0;--purple-light:#EEE9F8;
+  --blue:#1A5FA0;--blue-light:#E3EDFB;
+  --radius:14px;--radius-sm:9px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.header{background:var(--text);color:white;padding:20px 18px 16px;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(45,106,79,0.2);}
+.header::after{content:'';position:absolute;bottom:-50px;left:30px;width:120px;height:120px;border-radius:50%;background:rgba(196,154,42,0.1);}
+.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:3px;}
+.header h1{font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:white;margin-bottom:2px;letter-spacing:-.01em;}
+.header-sub{font-size:11px;color:rgba(255,255,255,.4);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;}
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:10;}
+.tab{padding:10px 14px;font-size:11.5px;font-weight:500;color:var(--text-muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.tab:hover{color:var(--text);}.tab.active{color:var(--accent);border-bottom-color:var(--accent);background:var(--bg);}
+.content{padding:14px;max-width:680px;margin:0 auto;}
+.panel{display:none;}.panel.active{display:block;}
+
+/* ─── CARDS & LAYOUT ─── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:11px;}
+.card-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.card-title{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--text-muted);}
+.card-total{font-size:13px;font-weight:600;}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px;}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;text-align:center;}
+.sc-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-hint);font-weight:600;margin-bottom:3px;}
+.sc-val{font-size:13px;font-weight:700;font-family:'Fraunces',serif;}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px;}
+.icard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;}
+.icard-label{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-hint);font-weight:600;margin-bottom:3px;}
+.icard-val{font-size:20px;font-weight:700;font-family:'Fraunces',serif;}
+.icard-sub{font-size:11px;color:var(--text-muted);margin-top:1px;}
+.green{color:var(--success);}.red{color:var(--danger);}.amber{color:var(--warning);}
+
+/* ─── FORMS ─── */
+.inp{flex:1;min-width:60px;padding:8px 11px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;transition:border-color .15s;}
+.inp:focus{outline:none;border-color:var(--accent);}
+.sel{padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--text);font-family:'DM Sans',sans-serif;}
+.sel:focus{outline:none;border-color:var(--accent);}
+.btn{padding:8px 14px;background:var(--text);color:white;border:none;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap;letter-spacing:.01em;}
+.btn:hover{background:#333;}
+.btn-g{background:var(--accent);}.btn-g:hover{background:var(--accent-dark);}
+.btn-gold{background:var(--gold);color:white;}.btn-gold:hover{background:var(--gold-dark);}
+.btn-sm{padding:5px 10px;font-size:11px;}
+.btn-ghost{background:none;border:1.5px solid var(--border);color:var(--text-muted);}.btn-ghost:hover{border-color:var(--text-muted);color:var(--text);}
+.inp-row{display:flex;gap:7px;margin-top:7px;flex-wrap:wrap;}
+.form-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px;}
+.form-row .inp,.form-row .sel{flex:1;}
+
+/* ─── BILLS ─── */
+.bill{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:5px;}
+.bill-row{display:flex;align-items:center;padding:9px 11px;gap:9px;}
+.bdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.bdot.unpaid{background:var(--danger);}.bdot.paid{background:var(--success);}
+.binfo{flex:1;min-width:0;}
+.bname{font-size:13px;font-weight:500;}
+.bdue{font-size:11px;color:var(--text-hint);margin-top:1px;}
+.bamt{font-size:13px;font-weight:600;white-space:nowrap;}
+.bchk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;background:none;font-size:10px;transition:all .15s;}
+.bchk.checked{background:var(--success);border-color:var(--success);color:white;}
+.bill.paid-state{opacity:.45;}.bill.paid-state .bname{text-decoration:line-through;}
+
+/* ─── BANK CARDS ─── */
+.bank-card{border-radius:var(--radius);padding:16px 18px;color:white;position:relative;overflow:hidden;margin-bottom:12px;}
+.bank-card::before{content:'';position:absolute;top:-20px;right:-20px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.08);}
+.bank-name{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:3px;font-weight:600;}
+.bank-purpose{font-size:11px;opacity:.5;margin-bottom:10px;}
+.bank-amount{font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:white;margin-bottom:1px;}
+.bank-sub{font-size:11px;opacity:.45;}
+.bank-items{margin-top:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:9px;}
+.bank-item{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;opacity:.75;}
+
+/* ─── SAVINGS CARDS ─── */
+.sav-card{border-radius:var(--radius);padding:15px;color:white;margin-bottom:11px;}
+.sav-label{font-size:9.5px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px;}
+.sav-title{font-family:'Fraunces',serif;font-size:16px;color:white;margin-bottom:8px;}
+.sav-amount{font-size:24px;font-weight:700;margin-bottom:4px;}
+.sav-bar-wrap{background:rgba(255,255,255,.1);border-radius:4px;height:6px;overflow:hidden;margin-bottom:5px;}
+.sav-bar{height:100%;border-radius:4px;transition:width .4s;}
+.sav-meta{font-size:11px;color:rgba(255,255,255,.4);}
+
+/* ─── DEBT ─── */
+.debt-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.debt-row:last-child{border-bottom:none;}
+.dplat{color:var(--text-muted);}
+.damt{font-weight:600;color:var(--danger);}
+
+/* ─── EXPENDITURE ─── */
+.sle{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;gap:8px;}
+.sle:last-child{border-bottom:none;}
+.sle-left{flex:1;min-width:0;}
+.sle-name{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sle-meta{font-size:11px;color:var(--text-hint);margin-top:1px;}
+.sle-right{text-align:right;flex-shrink:0;}
+.sle-amt{font-weight:600;}
+.sle-type{font-size:11px;margin-top:1px;}
+.sle-type.need{color:var(--success);}.sle-type.want{color:var(--danger);}
+
+/* ─── HOME / SETUP ─── */
+.setup-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;}
+.setup-title{font-family:'Fraunces',serif;font-size:17px;font-weight:600;margin-bottom:4px;}
+.setup-desc{font-size:12px;color:var(--text-muted);margin-bottom:16px;line-height:1.6;}
+.setup-label{font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;display:block;}
+.setup-hint{font-size:11px;color:var(--text-hint);margin-top:4px;}
+.setup-field{margin-bottom:14px;}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);}
+.toggle-row:last-child{border-bottom:none;}
+.toggle-label{font-size:13px;font-weight:500;}
+.toggle-desc{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.toggle-switch{width:42px;height:24px;background:var(--border);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;border:none;}
+.toggle-switch.on{background:var(--accent);}
+.toggle-switch::after{content:'';position:absolute;width:18px;height:18px;background:white;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2);}
+.toggle-switch.on::after{left:21px;}
+.pill-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.pill{padding:6px 13px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--text-muted);transition:all .15s;font-family:'DM Sans',sans-serif;}
+.pill.on{background:var(--accent);border-color:var(--accent);color:white;}
+.goal-item{display:flex;gap:10px;align-items:flex-start;padding:11px;background:var(--surface2);border-radius:var(--radius-sm);margin-bottom:8px;border:1px solid var(--border);}
+.goal-item-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.goal-item-body{flex:1;min-width:0;}
+.goal-item-name{font-size:13px;font-weight:600;margin-bottom:2px;}
+.goal-item-meta{font-size:11px;color:var(--text-muted);}
+.goal-item-del{background:none;border:none;color:var(--text-hint);cursor:pointer;font-size:17px;padding:0 4px;flex-shrink:0;}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;}
+.bd{background:var(--danger-light);color:var(--danger);}
+.bs{background:var(--success-light);color:var(--success);}
+.bw{background:var(--warning-light);color:var(--warning);}
+.bp{background:var(--purple-light);color:var(--purple);}
+.ba{background:var(--accent-light);color:var(--accent-dark);}
+
+/* ─── WARN BADGE ─── */
+.warn-badge{display:none;background:var(--danger-light);border:1px solid #F5C1C1;border-radius:var(--radius-sm);padding:7px 11px;font-size:12px;color:var(--danger);font-weight:500;margin-top:6px;}
+.warn-badge.show{display:block;}
+
+/* ─── HONEST TRUTH ─── */
+.truth-card{background:var(--text);border-radius:var(--radius);padding:16px;margin-bottom:11px;color:white;}
+.truth-title{font-family:'Fraunces',serif;font-size:16px;color:white;margin-bottom:8px;}
+.truth-body{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.85;}
+
+/* ─── MONTH PILLS ─── */
+.mpills{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px;}
+.mpill{padding:4px 11px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--text-muted);transition:all .15s;font-family:'DM Sans',sans-serif;}
+.mpill.active{background:var(--accent);border-color:var(--accent);color:white;}
+
+/* ─── ANNUAL ─── */
+.ann-section{margin-bottom:18px;}
+.ann-section-title{font-size:9.5px;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:var(--text-muted);margin-bottom:9px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+
+/* ─── MISC ─── */
+.empty{text-align:center;padding:24px;color:var(--text-hint);font-size:13px;}
+.divider{height:1px;background:var(--border);margin:12px 0;}
+.pbar-wrap{background:var(--surface2);border-radius:4px;height:5px;overflow:hidden;}
+.pbar{height:100%;border-radius:4px;transition:width .4s;}
+.insight-row{display:flex;gap:10px;align-items:flex-start;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;}
+.iico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.iico.g{background:var(--success-light);}.iico.r{background:var(--danger-light);}.iico.a{background:var(--warning-light);}
+.ititle{font-size:12.5px;font-weight:600;margin-bottom:2px;}
+.ibody{font-size:11.5px;color:var(--text-muted);line-height:1.55;}
+.setup-hero{background:linear-gradient(135deg,#1C1A17,#2D6A4F22),linear-gradient(135deg,#1C1A17,#2D3A30);border-radius:var(--radius);padding:22px 18px;margin-bottom:14px;color:white;position:relative;overflow:hidden;}
+.setup-hero::before{content:'💰';font-size:80px;position:absolute;right:-10px;bottom:-15px;opacity:.08;}
+.setup-hero h2{font-family:'Fraunces',serif;font-size:21px;font-weight:700;margin-bottom:5px;}
+.setup-hero p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.6;}
+.step-indicator{display:flex;align-items:center;gap:6px;margin-bottom:18px;}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.step-dot.active{background:var(--accent);width:20px;border-radius:4px;}
+.step-dot.done{background:var(--accent-light);}
+.alloc-header{font-family:'Fraunces',serif;font-size:19px;font-weight:600;margin-bottom:4px;}
+.alloc-note{font-size:12px;color:var(--text-muted);background:var(--surface2);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:13px;border:1px solid var(--border);}
+.rule-card{background:var(--surface);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:9px 12px;margin-bottom:7px;font-size:12.5px;color:var(--text-muted);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.rule-card strong{color:var(--text);font-weight:600;}
+.loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:12px;}
+.loading-spinner{width:30px;height:30px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-text{font-size:13px;color:var(--text-muted);}
+.month-sel-row{display:flex;gap:5px;margin-bottom:13px;flex-wrap:wrap;}
+.month-btn{padding:5px 13px;border:1.5px solid var(--border);border-radius:20px;font-size:11.5px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--text-muted);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.month-btn.active{background:var(--text);color:white;border-color:var(--text);}
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loading">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Setting up your tracker...</div>
+</div>
+
+<div class="header">
+  <div class="eyebrow">Personal Finance · 2026</div>
+  <h1 id="header-title">Finance Tracker</h1>
+  <div class="header-sub">
+    <span id="header-salary">Loading...</span>
+    <span class="sync-dot"></span>
+    <span id="header-status">Ready</span>
+  </div>
+</div>
+
+<style>
+.setup-bar{background:var(--surface2);border-bottom:1px solid var(--border);padding:7px 14px;display:flex;align-items:center;justify-content:space-between;}
+.setup-btn{display:flex;align-items:center;gap:6px;background:none;border:1.5px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.setup-btn:hover{background:var(--surface);color:var(--text);border-color:var(--text-muted);}
+.setup-btn.active-setup{background:var(--accent);border-color:var(--accent);color:white;}
+.setup-year{font-size:11px;color:var(--text-hint);font-weight:500;}
+</style>
+
+<div class="setup-bar">
+  <span class="setup-year">Finance Tracker · 2026</span>
+  <button class="setup-btn" id="setup-btn" onclick="toggleSetup(this)">⚙ Setup</button>
+</div>
+
+<div class="tabs" id="main-tabs">
+  <button class="tab active" onclick="showPanel('debt',this)">Debt & Credit</button>
+  <button class="tab" onclick="showPanel('allocate',this)">Allocate</button>
+  <button class="tab" onclick="showPanel('january',this)">Jan</button>
+  <button class="tab" onclick="showPanel('february',this)">Feb</button>
+  <button class="tab" onclick="showPanel('march',this)">Mar</button>
+  <button class="tab" onclick="showPanel('april',this)">Apr</button>
+  <button class="tab" onclick="showPanel('may',this)">May</button>
+  <button class="tab" onclick="showPanel('june',this)">Jun</button>
+  <button class="tab" onclick="showPanel('july',this)">Jul</button>
+  <button class="tab" onclick="showPanel('august',this)">Aug</button>
+  <button class="tab" onclick="showPanel('september',this)">Sep</button>
+  <button class="tab" onclick="showPanel('october',this)">Oct</button>
+  <button class="tab" onclick="showPanel('november',this)">Nov</button>
+  <button class="tab" onclick="showPanel('december',this)">Dec</button>
+  <button class="tab" onclick="showPanel('annual',this)">Recap 2026</button>
+</div>
+
+<div class="content">
+
+<!-- ═══════════════════════════════ HOME / SETUP ═══════════════════════════════ -->
+<div id="panel-home" class="panel active">
+  <div class="setup-hero">
+    <h2>Let's set up your tracker.</h2>
+    <p>Answer a few questions — everything syncs automatically across all 12 months. You can edit this anytime.</p>
+  </div>
+
+  <!-- INCOME -->
+  <div class="setup-section">
+    <div class="setup-title">💰 Your Income</div>
+    <div class="setup-desc">This will sync to every page as your monthly income. Be honest — use your actual take-home amount.</div>
+    <div class="setup-field">
+      <label class="setup-label">Monthly Salary (Rp)</label>
+      <input class="inp" id="cfg-salary" type="number" placeholder="e.g. 20000000" style="width:100%;" oninput="cfgSave()">
+      <div class="setup-hint">After tax, after cuts. What actually hits your account.</div>
+    </div>
+    <div class="setup-field">
+      <label class="setup-label">Payday (which day of the month?)</label>
+      <input class="inp" id="cfg-payday" type="number" placeholder="e.g. 25" min="1" max="31" style="width:100%;" oninput="cfgSave()">
+    </div>
+    <div class="setup-field">
+      <label class="setup-label">Do you receive an allowance or other fixed monthly income?</label>
+      <div class="toggle-row" style="padding:9px 0;border:none;">
+        <div>
+          <div class="toggle-label" style="font-size:12px;">Yes, I receive a regular allowance</div>
+        </div>
+        <button class="toggle-switch" id="tog-allowance" onclick="toggle('allowance')"></button>
+      </div>
+      <div id="cfg-allowance-fields" style="display:none;margin-top:8px;">
+        <input class="inp" id="cfg-allowance" type="number" placeholder="Allowance amount (Rp)" style="width:100%;margin-bottom:7px;" oninput="cfgSave()">
+        <input class="inp" id="cfg-allowance-label" type="text" placeholder="Label (e.g. Mom's allowance, Parent support)" style="width:100%;" oninput="cfgSave()">
+      </div>
+    </div>
+    <div class="setup-field" style="margin-bottom:0;">
+      <label class="setup-label">Extra / irregular income label</label>
+      <input class="inp" id="cfg-extra-label" type="text" placeholder="e.g. Freelance, Business trip, Side hustle" style="width:100%;" oninput="cfgSave()">
+      <div class="setup-hint">This labels the 'extra income' field in each month tab.</div>
+    </div>
+  </div>
+
+  <!-- BANK ACCOUNTS -->
+  <div class="setup-section">
+    <div class="setup-title">🏦 Bank Accounts</div>
+    <div class="setup-desc">Do you use separate bank accounts for different purposes? This helps you allocate each rupiah with intention on payday.</div>
+    <div class="toggle-row" style="padding:9px 0;border-bottom:1px solid var(--border);margin-bottom:12px;">
+      <div>
+        <div class="toggle-label">I separate my spending and savings accounts</div>
+        <div class="toggle-desc">Recommended — money you don't see is money you don't spend</div>
+      </div>
+      <button class="toggle-switch" id="tog-banks" onclick="toggle('banks')"></button>
+    </div>
+    <div id="cfg-banks-fields" style="display:none;">
+      <div class="setup-field">
+        <label class="setup-label">Savings Account name</label>
+        <input class="inp" id="cfg-bank-savings" type="text" placeholder="e.g. BRI, Jenius, Savings Account" style="width:100%;" oninput="cfgSave()">
+        <div class="setup-hint">Transfer savings here on payday and lock it away. Bills + savings come first.</div>
+      </div>
+      <div class="setup-field" style="margin-bottom:0;">
+        <label class="setup-label">Spending Account name</label>
+        <input class="inp" id="cfg-bank-spend" type="text" placeholder="e.g. Mandiri, BCA, Spending Account" style="width:100%;" oninput="cfgSave()">
+        <div class="setup-hint">Bills and daily spending come from here. What's left after savings is yours.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT METHODS / BILLS DUE ACTIVATION -->
+  <div class="setup-section">
+    <div class="setup-title">💳 Payment Methods</div>
+    <div class="setup-desc">Select what you use. This activates the bills and debt tracking for each platform.</div>
+    <label class="setup-label">Buy now, pay later</label>
+    <div class="pill-grid" id="cfg-paylater-pills">
+      <button class="pill" data-key="shopee" onclick="togglePill(this,'paylater')">Shopee PayLater</button>
+      <button class="pill" data-key="gopay" onclick="togglePill(this,'paylater')">GoPay Later</button>
+      <button class="pill" data-key="kredivo" onclick="togglePill(this,'paylater')">Kredivo</button>
+      <button class="pill" data-key="akulaku" onclick="togglePill(this,'paylater')">Akulaku</button>
+    </div>
+    <div class="divider"></div>
+    <label class="setup-label" style="margin-top:4px;">Credit cards</label>
+    <div class="pill-grid" id="cfg-cc-pills">
+      <button class="pill" data-key="cc1" onclick="togglePill(this,'cc')">Credit Card 1</button>
+      <button class="pill" data-key="cc2" onclick="togglePill(this,'cc')">Credit Card 2</button>
+      <button class="pill" data-key="cc3" onclick="togglePill(this,'cc')">Credit Card 3</button>
+    </div>
+    <div id="cfg-cc-names" style="margin-top:10px;display:none;gap:7px;flex-direction:column;">
+      <div id="cfg-cc1-name-row" style="display:none;"><input class="inp" id="cfg-cc1-name" type="text" placeholder="Credit Card 1 name (e.g. BCA Visa, Mandiri)" style="width:100%;" oninput="cfgSave()"></div>
+      <div id="cfg-cc2-name-row" style="display:none;"><input class="inp" id="cfg-cc2-name" type="text" placeholder="Credit Card 2 name" style="width:100%;margin-top:7px;" oninput="cfgSave()"></div>
+      <div id="cfg-cc3-name-row" style="display:none;"><input class="inp" id="cfg-cc3-name" type="text" placeholder="Credit Card 3 name" style="width:100%;margin-top:7px;" oninput="cfgSave()"></div>
+    </div>
+    <div class="divider"></div>
+    <label class="setup-label" style="margin-top:4px;">Fixed monthly obligations</label>
+    <div class="setup-desc" style="margin-bottom:8px;">Select any recurring commitments you have every month.</div>
+    <div class="pill-grid">
+      <button class="pill" data-key="rent" onclick="togglePill(this,'obligations')">Rent / Kos</button>
+      <button class="pill" data-key="kpr" onclick="togglePill(this,'obligations')">KPR / Mortgage</button>
+      <button class="pill" data-key="car" onclick="togglePill(this,'obligations')">Car Installment</button>
+      <button class="pill" data-key="bpjs" onclick="togglePill(this,'obligations')">BPJS</button>
+      <button class="pill" data-key="subscriptions" onclick="togglePill(this,'obligations')">Subscriptions</button>
+    </div>
+    <div id="cfg-obligation-amounts" style="margin-top:12px;"></div>
+  </div>
+
+  <!-- SAVINGS GOALS -->
+  <div class="setup-section">
+    <div class="setup-title">🎯 Savings Goals & Events</div>
+    <div class="setup-desc">Add any upcoming trips, birthdays, funds, or events you're saving toward. Each goal will appear in the relevant months as a savings card with a progress bar and checklist.</div>
+
+    <!-- Always-on: Emergency Fund -->
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label">Emergency Fund</div>
+        <div class="toggle-desc">Build 3–6 months of expenses as a safety net</div>
+      </div>
+      <button class="toggle-switch" id="tog-emg" onclick="toggle('emg')"></button>
+    </div>
+    <div id="cfg-emg-fields" style="display:none;padding:10px 0 4px;">
+      <div class="form-row">
+        <input class="inp" id="cfg-emg-target" type="number" placeholder="Target amount (Rp)" oninput="cfgSave()">
+        <select class="sel" id="cfg-emg-start" onchange="cfgSave()">
+          <option value="">Start month...</option>
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+          <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <label class="setup-label">Custom goals (trips, birthdays, etc.)</label>
+    <div id="cfg-goals-list" style="margin-bottom:12px;"></div>
+
+    <!-- Add goal form -->
+    <div style="background:var(--surface2);border:1.5px dashed var(--border);border-radius:var(--radius-sm);padding:13px;" id="add-goal-form">
+      <div class="setup-label" style="margin-bottom:10px;">+ Add a savings goal</div>
+      <div class="form-row">
+        <input class="inp" id="new-goal-icon" type="text" placeholder="Emoji ✈ 🎂 🎮" style="max-width:70px;" maxlength="4">
+        <input class="inp" id="new-goal-name" type="text" placeholder="Goal name (e.g. Australia Trip)">
+      </div>
+      <div class="form-row">
+        <input class="inp" id="new-goal-target" type="number" placeholder="Target amount (Rp)">
+      </div>
+      <div class="form-row">
+        <select class="sel" id="new-goal-start" style="flex:1;">
+          <option value="">Save from month...</option>
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+          <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+        <select class="sel" id="new-goal-end" style="flex:1;">
+          <option value="">Until month...</option>
+          <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+          <option value="4">April</option><option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+          <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+        </select>
+      </div>
+      <div class="setup-hint" style="margin-bottom:10px;">Monthly contribution = Target ÷ number of months. Syncs to Allocate & each month.</div>
+      <button class="btn btn-g" onclick="addGoal()">Add Goal</button>
+    </div>
+  </div>
+
+  <!-- EXPENDITURE CATEGORIES -->
+  <div class="setup-section">
+    <div class="setup-title">🛒 Expenditure Settings</div>
+    <div class="setup-desc">The fund source for your daily purchases. We include Debit Card / E-Wallet as one option since most e-wallets (GoPay, OVO, Dana) are topped up from your debit card or cash.</div>
+    <div class="setup-field">
+      <label class="setup-label">Your e-wallet / top-up name</label>
+      <input class="inp" id="cfg-ewallet" type="text" placeholder="e.g. GoPay / OVO, GrabPay, Dana" style="width:100%;" oninput="cfgSave()">
+      <div class="setup-hint">Used to label the monthly top-up card in each month tab.</div>
+    </div>
+    <div class="setup-field" style="margin-bottom:0;">
+      <label class="setup-label">Monthly e-wallet budget (Rp)</label>
+      <input class="inp" id="cfg-ewallet-budget" type="number" placeholder="e.g. 1000000" style="width:100%;" oninput="cfgSave()">
+      <div class="setup-hint">A soft cap — you'll see a warning if you exceed this.</div>
+    </div>
+  </div>
+
+  <!-- SAVE BUTTON -->
+  <button class="btn btn-g" style="width:100%;padding:13px;font-size:14px;margin-bottom:6px;" onclick="cfgApply()">✓ Save &amp; Apply Settings</button>
+  <div style="font-size:11px;color:var(--text-hint);text-align:center;">Settings are saved automatically to your browser. No account needed.</div>
+</div>
+
+<!-- ═══════════════════════════════ ALLOCATE ═══════════════════════════════ -->
+<div id="panel-allocate" class="panel">
+  <div class="alloc-header">Payday Allocation</div>
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:13px;">Salary just landed — assign every rupiah before spending anything.</div>
+  <div class="month-sel-row" id="alloc-month-pills"></div>
+  <div class="alloc-note" id="alloc-note">—</div>
+  <div id="alloc-bank-cards"></div>
+</div>
+
+<!-- ═══════════════════════════════ DEBT & CREDIT ═══════════════════════════════ -->
+<div id="panel-debt" class="panel">
+  <div id="debt-body">
+    <div class="empty">Configure your payment methods in ⚙ Setup first.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ MONTHS ═══════════════════════════════ -->
+<!-- Months are rendered dynamically -->
+<div id="panel-january" class="panel"></div>
+<div id="panel-february" class="panel"></div>
+<div id="panel-march" class="panel"></div>
+<div id="panel-april" class="panel"></div>
+<div id="panel-may" class="panel"></div>
+<div id="panel-june" class="panel"></div>
+<div id="panel-july" class="panel"></div>
+<div id="panel-august" class="panel"></div>
+<div id="panel-september" class="panel"></div>
+<div id="panel-october" class="panel"></div>
+<div id="panel-november" class="panel"></div>
+<div id="panel-december" class="panel"></div>
+
+<!-- ═══════════════════════════════ ANNUAL RECAP ═══════════════════════════════ -->
+<div id="panel-annual" class="panel">
+  <div style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;margin-bottom:4px;">2026 Recap</div>
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Your year, told honestly through numbers.</div>
+  <div id="annual-body"><div class="empty">Log data across months to see your annual summary build here.</div></div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// CONSTANTS & DATA
+// ═══════════════════════════════════════════════════════════════════════════
+const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const MONTH_SHORT={january:'Jan',february:'Feb',march:'Mar',april:'Apr',may:'May',june:'Jun',july:'Jul',august:'Aug',september:'Sep',october:'Oct',november:'Nov',december:'Dec'};
+const MONTH_NUM={january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+const MONTH_FROM_NUM=['','january','february','march','april','may','june','july','august','september','october','november','december'];
+
+const CATS={beauty:'Beauty & Self Care',health:'Health',clothes:'Clothes & Fashion',luxury:'Luxury & Lifestyle',food:'Food & Drinks',travel:'Travel',family:'Family',sports:'Sports & Fitness',topup:'Top Up',living:'Living Cost',entertainment:'Entertainment',gadgets:'Gadgets & Tech',other:'Other'};
+const CCOLS={beauty:'#E91E8C',health:'#2E7D52',clothes:'#5B4FA0',luxury:'#C49A2A',food:'#E67E22',travel:'#1A5FA0',family:'#2D6A4F',sports:'#16A085',topup:'#8E44AD',living:'#7F8C8D',entertainment:'#E74C3C',gadgets:'#2980B9',other:'#95A5A6'};
+const FUNDS_DEFAULT={debit:'Debit Card / E-Wallet',cc1:'Credit Card 1',cc2:'Credit Card 2',cc3:'Credit Card 3',shopee:'Shopee PayLater',gopay:'GoPay Later',kredivo:'Kredivo',akulaku:'Akulaku'};
+const FUND_COLORS={debit:'var(--warning)',cc1:'var(--success)',cc2:'var(--blue)',cc3:'var(--purple)',shopee:'var(--danger)',gopay:'var(--purple)',kredivo:'var(--danger)',akulaku:'var(--warning)'};
+
+// ─── DEFAULT CONFIG ───────────────────────────────────────────────────────
+function defaultCfg(){
+  return {
+    salary:18500000, payday:25,
+    hasAllowance:false, allowance:0, allowanceLabel:'',
+    extraLabel:'Overtime / Bonus',
+    hasBanks:true, bankBills:'BCA (Bills)', bankSavings:'BRI (Savings)', bankSpend:'Mandiri (Daily)',
+    paylater:{shopee:false,gopay:false,kredivo:false,akulaku:false},
+    cc:{cc1:true,cc2:false,cc3:false}, cc1Name:'BCA Mastercard', cc2Name:'Credit Card 2', cc3Name:'Credit Card 3',
+    obligations:{rent:false,kpr:true,car:true,bpjs:true,subscriptions:true},
+    obligationAmounts:{rent:0,kpr:2800000,car:2150000,bpjs:175000,subscriptions:185000},
+    hasEmg:true, emgTarget:12000000, emgStart:1,
+    goals:[
+      {id:'g1',icon:'🎁',name:"Wife's Birthday Gift",target:3500000,start:1,end:3,color:'#7a1a4a'},
+      {id:'g2',icon:'✈',name:'Melbourne Trip',target:22000000,start:1,end:8,color:'#1a3a2a'}
+    ],
+    ewallet:'GoPay / OVO', ewalletBudget:900000
+  };
+}
+
+// ─── RUNTIME DATA (user's actual transactions) ────────────────────────────
+function defaultData(){
+  return {
+    extra:{}, extraList:{},
+    paid:{}, shop:[], mandiriSpent:{}, mandiriLog:{},
+    debts:{
+      shopee:[], gopay:[], kredivo:[], akulaku:[],
+      cc1:[
+        {label:'Melbourne Flights 2x (6x cicilan)',amount:1250000,total:6,started:1},
+        {label:'iPhone 17 Pro Max (12x cicilan)',amount:1575000,total:12,started:1}
+      ],
+      cc2:[],cc3:[]
+    },
+    ccInstPaid:{cc1:{0:3,1:3}},
+    savings:{}, billOverrides:{},
+    grab:{}, grabLog:{}, ccActual:{},
+    shopDemo:true
+  };
+}
+
+let CFG=defaultCfg();
+let D=defaultData();
+let allocMonth='january';
+
+function save(){
+  try{localStorage.setItem('ft_cfg',JSON.stringify(CFG));}catch(e){}
+  try{localStorage.setItem('ft_data',JSON.stringify(D));}catch(e){}
+}
+function load(){
+  try{const c=localStorage.getItem('ft_cfg');if(c)CFG={...defaultCfg(),...JSON.parse(c)};}catch(e){}
+  try{const d=localStorage.getItem('ft_data');if(d)D={...defaultData(),...JSON.parse(d)};}catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FORMATTING
+// ═══════════════════════════════════════════════════════════════════════════
+function fmt(n){
+  if(!n&&n!==0)return'—';
+  const abs=Math.abs(n);
+  const s=abs.toLocaleString('id-ID');
+  return(n<0?'−':'')+'Rp '+s;
+}
+function fmtS(n){
+  if(!n&&n!==0)return'—';
+  const abs=Math.abs(n);
+  if(abs>=1000000000)return(n<0?'−':'')+'Rp '+(abs/1000000000).toFixed(1)+'M';
+  if(abs>=1000000)return(n<0?'−':'')+'Rp '+(abs/1000000).toFixed(1)+'jt';
+  if(abs>=1000)return(n<0?'−':'')+'Rp '+(abs/1000).toFixed(0)+'rb';
+  return fmt(n);
+}
+function monStr(n){return MONTH_FROM_NUM[n]||'';}
+function pfx(m){const MAP={january:'jan',february:'feb',march:'mar',april:'apr',may:'may',june:'jun',july:'jul',august:'aug',september:'sep',october:'oct',november:'nov',december:'dec'};return MAP[m]||m.slice(0,3);}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SETUP / CONFIG UI
+// ═══════════════════════════════════════════════════════════════════════════
+function toggle(key){
+  const map={
+    allowance:'hasAllowance',banks:'hasBanks',emg:'hasEmg'
+  };
+  const cfgKey=map[key];
+  CFG[cfgKey]=!CFG[cfgKey];
+  const btn=document.getElementById('tog-'+key);
+  if(btn)btn.className='toggle-switch'+(CFG[cfgKey]?' on':'');
+  const fields=document.getElementById('cfg-'+key+'-fields');
+  if(fields)fields.style.display=CFG[cfgKey]?'flex':'none';
+  if(fields)fields.style.flexDirection='column';
+  save();
+}
+
+function togglePill(el,group){
+  const key=el.dataset.key;
+  el.classList.toggle('on');
+  if(group==='paylater')CFG.paylater[key]=el.classList.contains('on');
+  if(group==='cc'){
+    CFG.cc[key]=el.classList.contains('on');
+    updateCCNameFields();
+  }
+  if(group==='obligations'){
+    CFG.obligations[key]=el.classList.contains('on');
+    renderObligationAmounts();
+  }
+  cfgSave();
+}
+
+function updateCCNameFields(){
+  const container=document.getElementById('cfg-cc-names');
+  const any=CFG.cc.cc1||CFG.cc.cc2||CFG.cc.cc3;
+  container.style.display=any?'flex':'none';
+  ['cc1','cc2','cc3'].forEach(k=>{
+    const row=document.getElementById('cfg-'+k+'-name-row');
+    if(row)row.style.display=CFG.cc[k]?'block':'none';
+  });
+}
+
+function renderObligationAmounts(){
+  const el=document.getElementById('cfg-obligation-amounts');
+  const labels={rent:'Rent / Kos (Rp/mo)',kpr:'KPR installment (Rp/mo)',car:'Car installment (Rp/mo)',bpjs:'BPJS (Rp/mo)',subscriptions:'Subscriptions total (Rp/mo)'};
+  el.innerHTML=Object.keys(CFG.obligations).filter(k=>CFG.obligations[k]).map(k=>`
+    <div class="setup-field" style="margin-bottom:10px;">
+      <label class="setup-label" style="font-size:11px;">${labels[k]}</label>
+      <input class="inp" id="cfg-obl-${k}" type="number" placeholder="Amount (Rp)" value="${CFG.obligationAmounts[k]||''}" style="width:100%;" oninput="cfgObligationAmt('${k}',this.value)">
+    </div>`).join('');
+}
+
+function cfgObligationAmt(key,val){
+  CFG.obligationAmounts[key]=parseFloat(val)||0;
+  save();
+}
+
+function cfgSave(){
+  CFG.salary=parseFloat(document.getElementById('cfg-salary').value)||CFG.salary;
+  CFG.payday=parseInt(document.getElementById('cfg-payday').value)||CFG.payday;
+  CFG.allowance=parseFloat(document.getElementById('cfg-allowance').value)||CFG.allowance;
+  CFG.allowanceLabel=document.getElementById('cfg-allowance-label').value||CFG.allowanceLabel;
+  CFG.extraLabel=document.getElementById('cfg-extra-label').value||CFG.extraLabel;
+  CFG.bankSavings=document.getElementById('cfg-bank-savings').value||CFG.bankSavings;
+  CFG.bankSpend=document.getElementById('cfg-bank-spend').value||CFG.bankSpend;
+  CFG.cc1Name=document.getElementById('cfg-cc1-name').value||CFG.cc1Name;
+  CFG.cc2Name=document.getElementById('cfg-cc2-name').value||CFG.cc2Name;
+  CFG.cc3Name=document.getElementById('cfg-cc3-name').value||CFG.cc3Name;
+  CFG.emgTarget=parseFloat(document.getElementById('cfg-emg-target').value)||CFG.emgTarget;
+  CFG.emgStart=parseInt(document.getElementById('cfg-emg-start').value)||CFG.emgStart;
+  CFG.ewallet=document.getElementById('cfg-ewallet').value||CFG.ewallet;
+  CFG.ewalletBudget=parseFloat(document.getElementById('cfg-ewallet-budget').value)||CFG.ewalletBudget;
+  save();
+  updateHeaderDisplay();
+}
+
+function cfgApply(){
+  cfgSave();
+  // Re-render all month panels
+  MONTHS.forEach(m=>buildMonthPanel(m));
+  renderAllocate();
+  renderDebt();
+  renderAnnualSummary();
+  updateHeaderDisplay();
+  // Close setup, go to debt
+  const setupBtn=document.getElementById('setup-btn');
+  const homePanel=document.getElementById('panel-home');
+  if(homePanel)homePanel.classList.remove('active');
+  if(setupBtn)setupBtn.classList.remove('active-setup');
+  const debtPanel=document.getElementById('panel-debt');
+  if(debtPanel)debtPanel.classList.add('active');
+  const firstTab=document.querySelector('.tabs .tab');
+  if(firstTab){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));firstTab.classList.add('active');}
+  // Toast feedback
+  const toast=document.createElement('div');
+  toast.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--accent);color:white;padding:10px 18px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,.2);';
+  toast.textContent='✓ Settings saved';
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),2200);
+}
+
+function updateHeaderDisplay(){
+  document.getElementById('header-title').textContent='Finance Tracker';
+  const sal=CFG.salary+(CFG.hasAllowance?CFG.allowance:0);
+  document.getElementById('header-salary').textContent=`Total income: ${fmt(sal)} · Paid on the ${CFG.payday}th`;
+}
+
+function syncCfgToUI(){
+  document.getElementById('cfg-salary').value=CFG.salary||'';
+  document.getElementById('cfg-payday').value=CFG.payday||'';
+  document.getElementById('cfg-allowance').value=CFG.allowance||'';
+  document.getElementById('cfg-allowance-label').value=CFG.allowanceLabel||'';
+  document.getElementById('cfg-extra-label').value=CFG.extraLabel||'';
+  document.getElementById('cfg-bank-savings').value=CFG.bankSavings||'';
+  document.getElementById('cfg-bank-spend').value=CFG.bankSpend||'';
+  document.getElementById('cfg-cc1-name').value=CFG.cc1Name||'';
+  document.getElementById('cfg-cc2-name').value=CFG.cc2Name||'';
+  document.getElementById('cfg-cc3-name').value=CFG.cc3Name||'';
+  document.getElementById('cfg-emg-target').value=CFG.emgTarget||'';
+  document.getElementById('cfg-emg-start').value=CFG.emgStart||'';
+  document.getElementById('cfg-ewallet').value=CFG.ewallet||'';
+  document.getElementById('cfg-ewallet-budget').value=CFG.ewalletBudget||'';
+
+  // Toggles
+  ['allowance','banks','emg'].forEach(k=>{
+    const cfgKey={allowance:'hasAllowance',banks:'hasBanks',emg:'hasEmg'}[k];
+    const btn=document.getElementById('tog-'+k);
+    if(btn)btn.className='toggle-switch'+(CFG[cfgKey]?' on':'');
+    const fields=document.getElementById('cfg-'+k+'-fields');
+    if(fields){fields.style.display=CFG[cfgKey]?'flex':'none';fields.style.flexDirection='column';}
+  });
+
+  // Pills — paylater
+  document.querySelectorAll('#cfg-paylater-pills .pill').forEach(p=>{
+    p.className='pill'+(CFG.paylater[p.dataset.key]?' on':'');
+  });
+  // Pills — cc
+  document.querySelectorAll('#cfg-cc-pills .pill').forEach(p=>{
+    p.className='pill'+(CFG.cc[p.dataset.key]?' on':'');
+  });
+  updateCCNameFields();
+
+  // Obligations
+  document.querySelectorAll('[data-key]').forEach(p=>{
+    if(p.parentElement&&p.parentElement.id==='cfg-paylater-pills')return;
+    if(p.parentElement&&p.parentElement.id==='cfg-cc-pills')return;
+    if(CFG.obligations[p.dataset.key]!==undefined)
+      p.className='pill'+(CFG.obligations[p.dataset.key]?' on':'');
+  });
+  renderObligationAmounts();
+  renderGoalsList();
+}
+
+// ─── GOALS ────────────────────────────────────────────────────────────────
+function addGoal(){
+  const icon=document.getElementById('new-goal-icon').value||'🎯';
+  const name=document.getElementById('new-goal-name').value.trim();
+  const target=parseFloat(document.getElementById('new-goal-target').value)||0;
+  const start=parseInt(document.getElementById('new-goal-start').value)||1;
+  const end=parseInt(document.getElementById('new-goal-end').value)||12;
+  if(!name||!target)return alert('Please fill in the goal name and target amount.');
+  const colors=['#1a4a7a','#1a3a2a','#3a1a2a','#2d2d1a','#1a1a3a'];
+  const color=colors[CFG.goals.length%colors.length];
+  CFG.goals.push({id:'g'+Date.now(),icon,name,target,start,end,color});
+  save();
+  renderGoalsList();
+  document.getElementById('new-goal-icon').value='';
+  document.getElementById('new-goal-name').value='';
+  document.getElementById('new-goal-target').value='';
+  MONTHS.forEach(m=>buildMonthPanel(m));
+}
+
+function deleteGoal(id){
+  CFG.goals=CFG.goals.filter(g=>g.id!==id);
+  save();
+  renderGoalsList();
+  MONTHS.forEach(m=>buildMonthPanel(m));
+}
+
+function renderGoalsList(){
+  const el=document.getElementById('cfg-goals-list');
+  if(!CFG.goals.length){el.innerHTML='';return;}
+  el.innerHTML=CFG.goals.map(g=>{
+    const months=Math.max(1,g.end-g.start+1);
+    const monthly=Math.ceil(g.target/months);
+    return`<div class="goal-item">
+      <div class="goal-item-icon" style="background:${g.color}22;font-size:20px;">${g.icon}</div>
+      <div class="goal-item-body">
+        <div class="goal-item-name">${g.name}</div>
+        <div class="goal-item-meta">${MONTH_FROM_NUM[g.start]?.charAt(0).toUpperCase()+MONTH_FROM_NUM[g.start]?.slice(1)||'?'} → ${MONTH_FROM_NUM[g.end]?.charAt(0).toUpperCase()+MONTH_FROM_NUM[g.end]?.slice(1)||'?'} · Target: ${fmtS(g.target)} · ${fmtS(monthly)}/mo</div>
+      </div>
+      <button class="goal-item-del" onclick="deleteGoal('${g.id}')">×</button>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BILLS COMPUTATION
+// ═══════════════════════════════════════════════════════════════════════════
+function getBillsForMonth(month){
+  const mNum=MONTH_NUM[month];
+  const bills=[];
+
+  // PayLater platforms — each entry has dueDay + dueMonth
+  const plPlatforms=['shopee','gopay','kredivo','akulaku'];
+  plPlatforms.forEach(platform=>{
+    if(!CFG.paylater[platform])return;
+    (D.debts[platform]||[]).forEach((d,i)=>{
+      if(d.dueMonth===mNum){
+        const override=D.billOverrides&&D.billOverrides[platform+'-bill-'+i];
+        const name={shopee:'Shopee PayLater',gopay:'GoPay Later',kredivo:'Kredivo',akulaku:'Akulaku'}[platform];
+        bills.push({key:platform+'-bill-'+i,name,due:d.dueDay+'th',amount:override!=null?override:d.amount,platform});
+      }
+    });
+  });
+
+  // CC installments
+  ['cc1','cc2','cc3'].forEach(k=>{
+    if(CFG.cc[k]&&D.debts[k]){
+      D.debts[k].forEach((d,i)=>{
+        if(d.started<=mNum&&mNum<d.started+d.total){
+          bills.push({key:k+'-inst-'+i,name:(CFG[k+'Name']||k.toUpperCase())+': '+d.label,due:CFG.payday+'th',amount:d.amount,platform:k});
+        }
+      });
+    }
+  });
+
+  // Fixed obligations
+  const oblLabels={rent:'Rent / Kos',kpr:'KPR',car:'Car Installment',bpjs:'BPJS',subscriptions:'Subscriptions'};
+  Object.keys(CFG.obligations).forEach(k=>{
+    if(CFG.obligations[k]&&CFG.obligationAmounts[k]>0){
+      bills.push({key:'obl-'+k+'-'+mNum,name:oblLabels[k],due:CFG.payday+'th',amount:CFG.obligationAmounts[k],platform:'obligation'});
+    }
+  });
+
+  // Custom one-time bills
+  if(D.customBills&&D.customBills[month]){
+    D.customBills[month].forEach(b=>{
+      bills.push({key:b.id,name:b.name,due:b.due,amount:b.amount,platform:'custom'});
+    });
+  }
+
+  return bills;
+}
+
+function getTotalIncome(month){
+  return CFG.salary+(CFG.hasAllowance?CFG.allowance:0)+(D.extra[month]||0);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BUILD MONTH PANELS (dynamic rendering)
+// ═══════════════════════════════════════════════════════════════════════════
+function buildMonthPanel(month){
+  const el=document.getElementById('panel-'+month);
+  if(!el)return;
+  const mNum=MONTH_NUM[month];
+  const p=pfx(month);
+  const mLabel=month.charAt(0).toUpperCase()+month.slice(1);
+
+  // Goals active this month
+  const activeGoals=CFG.goals.filter(g=>mNum>=g.start&&mNum<=g.end);
+  const emgActive=CFG.hasEmg&&mNum>=CFG.emgStart;
+
+  // Build funds list for expenditure
+  const fundOptions=buildFundOptions();
+
+  let savingsHTML='';
+  activeGoals.forEach(g=>{
+    savingsHTML+=`<div class="sav-card" style="background:linear-gradient(135deg,${g.color},${g.color}cc);margin-bottom:11px;">
+      <div class="sav-label">Savings Goal</div>
+      <div class="sav-title">${g.icon} ${g.name}</div>
+      <div class="sav-amount" id="${p}-sav-${g.id}-amt">Rp 0</div>
+      <div class="sav-bar-wrap"><div class="sav-bar" id="${p}-sav-${g.id}-bar" style="width:0%;background:rgba(255,255,255,.7);"></div></div>
+      <div class="sav-meta">Target: ${fmtS(g.target)} · Monthly: ${fmtS(Math.ceil(g.target/Math.max(1,g.end-g.start+1)))}</div>
+      <div class="inp-row" style="margin-top:10px;">
+        <input class="inp" id="${p}-sav-${g.id}-inp" type="number" placeholder="Add savings (Rp)" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;flex:1;">
+        <button class="btn" style="background:rgba(255,255,255,.25);color:white;font-size:11px;" onclick="addSavings('${g.id}','${month}')">Save ✓</button>
+        <button class="btn" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:11px;" onclick="undoSavings('${g.id}','${month}')">Undo</button>
+      </div>
+    </div>`;
+  });
+
+  if(emgActive){
+    savingsHTML+=`<div class="sav-card" style="background:linear-gradient(135deg,#1a3a2a,#0d2a1a);">
+      <div class="sav-label">Emergency Fund · ${CFG.bankSavings||'Savings Account'}</div>
+      <div class="sav-title">🛡 Build the safety net</div>
+      <div class="sav-amount" id="${p}-sav-emg-amt">Rp 0</div>
+      <div class="sav-bar-wrap"><div class="sav-bar" id="${p}-sav-emg-bar" style="width:0%;background:#9FE1CB;"></div></div>
+      <div class="sav-meta">Goal: ${fmtS(CFG.emgTarget)}</div>
+      <div class="inp-row" style="margin-top:10px;">
+        <input class="inp" id="${p}-sav-emg-inp" type="number" placeholder="Add to emergency fund (Rp)" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;flex:1;">
+        <button class="btn" style="background:#9FE1CB;color:#0d2a1a;font-size:11px;" onclick="addSavings('emg','${month}')">Save ✓</button>
+        <button class="btn" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:11px;" onclick="undoSavings('emg','${month}')">Undo</button>
+      </div>
+    </div>`;
+  }
+
+  el.innerHTML=`
+    <div class="sgrid">
+      <div class="sc"><div class="sc-label">Income</div><div class="sc-val green" id="${p}-inc">—</div></div>
+      <div class="sc"><div class="sc-label">Committed</div><div class="sc-val red" id="${p}-exp">—</div></div>
+      <div class="sc"><div class="sc-label">Remaining</div><div class="sc-val" id="${p}-rem">—</div></div>
+    </div>
+    <div class="igrid">
+      <div class="icard">
+        <div class="icard-label">Salary${CFG.hasAllowance?' + '+CFG.allowanceLabel:''}</div>
+        <div class="icard-val green">${fmt(CFG.salary+(CFG.hasAllowance?CFG.allowance:0))}</div>
+      </div>
+      <div class="icard">
+        <div class="icard-label">${CFG.extraLabel||'Extra Income'}</div>
+        <div class="icard-val green" id="${p}-extra-val">Rp 0</div>
+        <div class="icard-sub" id="${p}-extra-sub"></div>
+        <div class="inp-row">
+          <input class="inp" id="${p}-extra-inp" type="number" placeholder="Amount (Rp)">
+          <button class="btn btn-g btn-sm" onclick="addExtra('${month}')">Add</button>
+          <button class="btn btn-ghost btn-sm" onclick="undoExtra('${month}')">Undo</button>
+        </div>
+        <div id="${p}-extra-history" style="display:none;margin-top:8px;border-top:1px solid var(--border);padding-top:8px;"></div>
+      </div>
+    </div>
+
+    ${savingsHTML}
+
+    ${CFG.ewallet?`<div class="card" style="background:var(--surface2);border:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+        <div>
+          <div class="card-title">${CFG.ewallet} Top-Up</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">For food, transport &amp; daily spending</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:9.5px;color:var(--text-hint);margin-bottom:2px;">Monthly budget</div>
+          <div style="font-size:15px;font-weight:700;color:var(--warning);">${fmt(CFG.ewalletBudget)}</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);padding:8px 10px;background:var(--warning-light);border-radius:var(--radius-sm);">
+        Top up at the start of the month. Log purchases in Expenditure as Food &amp; Drinks or Transport.
+      </div>
+    </div>`:''}
+
+    <div class="card">
+      <div class="card-hdr">
+        <div class="card-title">Bills Due — ${mLabel}</div>
+        <div class="card-total" id="${p}-bills-tot"></div>
+      </div>
+      <div id="${p}-bills"></div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:10px;width:100%;" onclick="addCustomBill('${month}')">+ Add one-time bill</button>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div class="card-title">Expenditure — ${mLabel}</div>
+        <div id="${p}-exp-total" style="font-size:13px;font-weight:600;"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">
+        <input class="inp" id="${p}-sh-name" placeholder="Item (e.g. Zara coat, GrabFood, serum)">
+        <div class="form-row">
+          <input class="inp" id="${p}-sh-amt" type="number" placeholder="Amount (Rp)" style="flex:1.5;">
+          <select class="sel" id="${p}-sh-cat">${Object.keys(CATS).map(k=>`<option value="${k}">${CATS[k]}</option>`).join('')}</select>
+        </div>
+        <div class="form-row">
+          <select class="sel" id="${p}-sh-fund" style="flex:1;">${fundOptions}</select>
+          <select class="sel" id="${p}-sh-type"><option value="want">Want</option><option value="need">Need</option></select>
+        </div>
+        <button class="btn btn-g" onclick="addShop('${month}')">Log Purchase</button>
+      </div>
+      <div id="${p}-sh-summary" onclick="toggleExpList('${month}')" style="cursor:pointer;font-size:12px;color:var(--text-muted);padding:6px 0;display:none;">
+        <span id="${p}-sh-summary-text"></span>
+        <span style="color:var(--accent);font-weight:500;margin-left:6px;">tap to view ↓</span>
+      </div>
+      <div id="${p}-sh-list" style="display:none;"></div>
+    </div>
+
+    <div class="truth-card" id="${p}-truth">
+      <div class="truth-title">${mLabel} — The honest truth</div>
+      <div class="truth-body" id="${p}-truth-body">Log your spending to see your honest monthly summary.</div>
+    </div>
+  `;
+
+  // Render bills and data
+  renderBills(month);
+  updateSum(month);
+  updExtra(month);
+  renderShopInline(month);
+  renderMonthSummary(month);
+  updAllSavingsForMonth(month);
+}
+
+function buildFundOptions(){
+  const opts=[`<option value="debit">Debit Card / E-Wallet</option>`];
+  if(CFG.cc.cc1)opts.push(`<option value="cc1">${CFG.cc1Name||'Credit Card 1'}</option>`);
+  if(CFG.cc.cc2)opts.push(`<option value="cc2">${CFG.cc2Name||'Credit Card 2'}</option>`);
+  if(CFG.cc.cc3)opts.push(`<option value="cc3">${CFG.cc3Name||'Credit Card 3'}</option>`);
+  if(CFG.paylater.shopee)opts.push(`<option value="shopee">Shopee PayLater</option>`);
+  if(CFG.paylater.gopay)opts.push(`<option value="gopay">GoPay Later</option>`);
+  if(CFG.paylater.kredivo)opts.push(`<option value="kredivo">Kredivo</option>`);
+  if(CFG.paylater.akulaku)opts.push(`<option value="akulaku">Akulaku</option>`);
+  return opts.join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// BILLS
+// ═══════════════════════════════════════════════════════════════════════════
+function renderBills(month){
+  const p=pfx(month);
+  const bills=getBillsForMonth(month);
+  const listEl=document.getElementById(p+'-bills');
+  const totEl=document.getElementById(p+'-bills-tot');
+  if(!listEl)return;
+
+  let tot=0;
+  bills.forEach(b=>{if(!D.paid[b.key])tot+=b.amount;});
+  listEl.innerHTML='';
+
+  if(bills.length===0){
+    listEl.innerHTML='<div class="empty" style="padding:16px;">No bills this month. 🎉</div>';
+    if(totEl)totEl.textContent='';
+    return;
+  }
+
+  bills.forEach(b=>{
+    const isPaid=D.paid[b.key];
+    const div=document.createElement('div');
+    div.className='bill'+(isPaid?' paid-state':'');
+    div.innerHTML=`<div class="bill-row">
+      <div class="bdot ${isPaid?'paid':'unpaid'}"></div>
+      <div class="binfo">
+        <div class="bname">${b.name}</div>
+        <div class="bdue">Due: ${b.due}</div>
+      </div>
+      <div class="bamt">${fmt(b.amount)}</div>
+      <button onclick="editBillAmt('${b.key}','${b.name}',${b.amount},'${month}')" style="background:none;border:none;color:var(--text-hint);cursor:pointer;font-size:13px;padding:0 4px;">✎</button>
+      <button class="bchk ${isPaid?'checked':''}" onclick="togglePaid('${b.key}','${month}')">${isPaid?'✓':''}</button>
+    </div>`;
+    listEl.appendChild(div);
+  });
+
+  if(totEl)totEl.textContent=fmt(bills.reduce((a,b)=>a+b.amount,0));
+}
+
+function togglePaid(key,month){
+  D.paid[key]=!D.paid[key];
+  save();
+  renderBills(month);
+  updateSum(month);
+  // Cross-sync to debt panel
+  const debtPanel=document.getElementById('panel-debt');
+  if(debtPanel&&debtPanel.classList.contains('active'))renderDebt();
+}
+
+function editBillAmt(key,name,current,month){
+  const nv=prompt(`Update amount for "${name}" (Rp):`,current);
+  if(nv===null)return;
+  const p=parseFloat(nv.replace(/[^0-9.]/g,''));
+  if(isNaN(p)||p<0)return alert('Invalid amount.');
+  if(!D.billOverrides)D.billOverrides={};
+  D.billOverrides[key]=p;
+  save();
+  renderBills(month);
+  updateSum(month);
+  renderAllocate();
+}
+
+function addCustomBill(month){
+  const name=prompt('Bill name:');if(!name)return;
+  const amt=parseFloat(prompt('Amount (Rp):'));if(!amt||amt<=0)return;
+  const due=prompt('Due date (e.g. 15th):',CFG.payday+'th')||CFG.payday+'th';
+  if(!D.customBills)D.customBills={};
+  if(!D.customBills[month])D.customBills[month]=[];
+  D.customBills[month].push({id:'cb'+Date.now(),name,amount:amt,due});
+  save();
+  renderBills(month);
+  updateSum(month);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INCOME SUMMARY
+// ═══════════════════════════════════════════════════════════════════════════
+function updateSum(month){
+  const p=pfx(month);
+  const bills=getBillsForMonth(month);
+  const extra=D.extra[month]||0;
+  const income=CFG.salary+(CFG.hasAllowance?CFG.allowance:0)+extra;
+  let committed=0;bills.forEach(b=>committed+=b.amount);
+  const rem=income-committed;
+  const ie=document.getElementById(p+'-inc');
+  const ee=document.getElementById(p+'-exp');
+  const re=document.getElementById(p+'-rem');
+  if(ie)ie.textContent=fmt(income);
+  if(ee)ee.textContent=fmt(committed);
+  if(re){re.textContent=(rem<0?'−':'')+fmt(Math.abs(rem));re.className='sc-val '+(rem>=500000?'green':rem>=0?'amber':'red');}
+  if(month===allocMonth)renderAllocate();
+}
+
+function addExtra(month){
+  const p=pfx(month);
+  const inp=document.getElementById(p+'-extra-inp');
+  const val=parseFloat(inp.value);if(!val||val<=0)return;
+  D.extra[month]=(D.extra[month]||0)+val;
+  if(!D.extraList)D.extraList={};
+  if(!D.extraList[month])D.extraList[month]=[];
+  D.extraList[month].push(val);
+  save();inp.value='';updExtra(month);updateSum(month);renderAnnualSummary();
+}
+function undoExtra(month){
+  if(!D.extraList||!D.extraList[month]||!D.extraList[month].length)return;
+  const last=D.extraList[month].pop();
+  D.extra[month]=Math.max(0,(D.extra[month]||0)-last);
+  save();updExtra(month);updateSum(month);renderAnnualSummary();
+}
+function updExtra(month){
+  const p=pfx(month);
+  const v=document.getElementById(p+'-extra-val');
+  const s=document.getElementById(p+'-extra-sub');
+  const tot=D.extra[month]||0;
+  if(v)v.textContent=fmt(tot);
+  const list=(D.extraList&&D.extraList[month])||[];
+  if(s)s.textContent=list.length>0?list.length+' entr'+(list.length>1?'ies':'y'):'';
+  const hist=document.getElementById(p+'-extra-history');
+  if(hist){
+    if(!list.length){hist.innerHTML='';hist.style.display='none';return;}
+    hist.innerHTML=list.map((amt,i)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:1px solid var(--border);">
+      <span style="color:var(--text-muted);">Entry ${i+1}</span>
+      <span style="font-weight:600;color:var(--success);">${fmt(amt)}</span>
+    </div>`).join('');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ALLOCATE
+// ═══════════════════════════════════════════════════════════════════════════
+function renderAllocate(){
+  const el=document.getElementById('alloc-bank-cards');
+  const noteEl=document.getElementById('alloc-note');
+  const month=allocMonth;
+  const mNum=MONTH_NUM[month];
+  const extra=D.extra[month]||0;
+  const income=CFG.salary+(CFG.hasAllowance?CFG.allowance:0)+extra;
+  const bills=getBillsForMonth(month);
+  let billsTotal=0;bills.forEach(b=>billsTotal+=b.amount);
+
+  // Savings due this month
+  let savingsTotal=0;
+  const savingsItems=[];
+  CFG.goals.forEach(g=>{
+    if(mNum>=g.start&&mNum<=g.end){
+      const monthly=Math.ceil(g.target/Math.max(1,g.end-g.start+1));
+      savingsTotal+=monthly;
+      savingsItems.push({name:g.icon+' '+g.name,amount:monthly});
+    }
+  });
+  if(CFG.hasEmg&&mNum>=CFG.emgStart){
+    const emgMonthly=Math.ceil(CFG.emgTarget/Math.max(1,13-CFG.emgStart));
+    savingsTotal+=emgMonthly;
+    savingsItems.push({name:'🛡 Emergency Fund',amount:emgMonthly});
+  }
+
+  const mandiriSpent=D.mandiriSpent&&D.mandiriSpent[month]?D.mandiriSpent[month]:0;
+  const spending=Math.max(0,income-billsTotal-savingsTotal);
+
+  if(noteEl)noteEl.textContent=`Total income: ${fmt(income)} · Bills: ${fmt(billsTotal)} · Savings: ${fmt(savingsTotal)} · Spending: ${fmt(spending)}`;
+
+  if(!CFG.hasBanks){
+    el.innerHTML=`<div class="card"><div class="card-title" style="margin-bottom:12px;">Payday Allocation</div>
+      <div class="debt-row"><span>Bills &amp; obligations</span><span style="font-weight:600;color:var(--danger);">${fmt(billsTotal)}</span></div>
+      <div class="debt-row"><span>Savings goals</span><span style="font-weight:600;color:var(--success);">${fmt(savingsTotal)}</span></div>
+      <div class="debt-row"><span style="font-weight:600;">Available to spend</span><span style="font-weight:700;font-size:16px;color:var(--accent);">${fmt(spending)}</span></div>
+    </div>`;
+    return;
+  }
+
+  el.innerHTML=`
+    <div class="bank-card" style="background:linear-gradient(135deg,#1a4a7a,#0d2d4f);">
+      <div class="bank-name">${CFG.bankSavings||'Savings Account'}</div>
+      <div class="bank-purpose">Transfer first — lock it away before spending anything</div>
+      <div class="bank-amount">${fmt(savingsTotal)}</div>
+      <div class="bank-sub">Your savings target this month</div>
+      <div class="bank-items">
+        ${savingsItems.map(s=>`<div class="bank-item"><span class="bank-item-name">${s.name}</span><span class="bank-item-amt">${fmt(s.amount)}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="bank-card" style="background:linear-gradient(135deg,#1a3a1a,#0d2a0d);">
+      <div class="bank-name">${CFG.bankSpend||'Spending Account'}</div>
+      <div class="bank-purpose">Bills + daily life — everything else comes from here</div>
+      <div class="bank-amount">${fmt(billsTotal+spending)}</div>
+      <div class="bank-sub">After savings are moved out</div>
+      <div style="margin-top:10px;border-top:1px solid rgba(255,255,255,.15);padding-top:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;opacity:.75;">
+          <span>Bills &amp; obligations</span><span style="font-weight:600;color:#ff9999;">${fmt(billsTotal)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;opacity:.75;">
+          <span>Spent (logged)</span><span style="font-weight:600;">${fmt(mandiriSpent)}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0 0;">
+          <span style="font-weight:600;">Free to spend</span><span style="font-weight:700;color:${spending-mandiriSpent<0?'#ff8080':'#9FE1CB'};">${fmt(spending-mandiriSpent)}</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:11px;">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--text-muted);margin-bottom:8px;">Full breakdown</div>
+      <div class="debt-row"><span>Total income</span><span style="font-weight:600;color:var(--success);">${fmt(income)}</span></div>
+      <div class="debt-row"><span>→ Save first</span><span style="font-weight:600;color:var(--blue);">${fmt(savingsTotal)}</span></div>
+      <div class="debt-row"><span>→ Bills &amp; obligations</span><span style="font-weight:600;color:var(--danger);">${fmt(billsTotal)}</span></div>
+      <div class="debt-row" style="border-bottom:none;"><span style="font-weight:600;">→ Free to spend</span><span style="font-weight:700;font-size:15px;color:var(--accent);">${fmt(spending)}</span></div>
+    </div>`;
+}
+
+function buildAllocMonthPills(){
+  const el=document.getElementById('alloc-month-pills');
+  if(!el)return;
+  el.innerHTML=MONTHS.map(m=>`<button class="month-btn${m===allocMonth?' active':''}" onclick="setAllocMonth('${m}',this)">${MONTH_SHORT[m]}</button>`).join('');
+}
+
+function setAllocMonth(m,el){
+  allocMonth=m;
+  document.querySelectorAll('.month-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  renderAllocate();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DEBT & CREDIT
+// ═══════════════════════════════════════════════════════════════════════════
+function renderDebt(){
+  const el=document.getElementById('debt-body');
+  if(!el)return;
+
+  const PLATFORM_NAMES={shopee:'Shopee PayLater',gopay:'GoPay Later',kredivo:'Kredivo',akulaku:'Akulaku'};
+  const activePL=Object.keys(CFG.paylater).filter(k=>CFG.paylater[k]);
+  const activeCC=Object.keys(CFG.cc).filter(k=>CFG.cc[k]);
+  const hasPL=activePL.length>0;
+  const hasCC=activeCC.length>0;
+
+  if(!hasPL&&!hasCC){
+    el.innerHTML=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;">
+      <div style="font-size:20px;margin-bottom:8px;">✅</div>
+      <div style="font-size:14px;font-weight:600;color:var(--success);margin-bottom:4px;">No debt configured</div>
+      <div style="font-size:12px;color:var(--text-muted);">Enable payment methods in ⚙ Setup to track PayLater or credit card installments here.</div>
+    </div>`;
+    return;
+  }
+
+  let html='<div style="font-size:12px;color:var(--text-muted);background:var(--surface2);border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:13px;border:1px solid var(--border);">Debt here = money you owe and need to pay on a specific date. Fixed obligations like BPJS and KPR live in Bills Due — not here.</div>';
+
+  // PayLater platforms
+  activePL.forEach(platform=>{
+    const entries=D.debts[platform]||[];
+    let rem=entries.reduce((a,d,i)=>a+(D.paid[platform+'-bill-'+i]?0:d.amount),0);
+    html+=`<div class="card">
+      <div class="card-hdr">
+        <div class="card-title">${PLATFORM_NAMES[platform]||platform}</div>
+        <span class="badge bd" id="${platform}-badge">${entries.length?fmt(rem)+' remaining':'No entries'}</span>
+      </div>
+      <div id="${platform}-list"></div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:9px;width:100%;" onclick="addPayLaterEntry('${platform}')">+ Add payment entry</button>
+    </div>`;
+  });
+
+  // CC installments
+  activeCC.forEach(k=>{
+    const name=CFG[k+'Name']||k.toUpperCase();
+    const entries=D.debts[k]||[];
+    const totalOwed=entries.reduce((d2,d,i)=>{
+      const paid=(D.ccInstPaid&&D.ccInstPaid[k]&&D.ccInstPaid[k][i])||0;
+      return d2+d.amount*Math.max(0,d.total-paid);
+    },0);
+    html+=`<div class="card">
+      <div class="card-hdr">
+        <div class="card-title">${name} — Installments</div>
+        <span class="badge bp" id="${k}-badge">${entries.length?fmt(totalOwed)+' owed':'No plans'}</span>
+      </div>
+      <div id="${k}-list"></div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:9px;width:100%;" onclick="addCCInstallment('${k}')">+ Add installment plan</button>
+    </div>`;
+  });
+
+  // Grand total
+  html+=`<div class="card" style="background:var(--text);border:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-family:'Fraunces',serif;font-size:16px;color:white;">Total Outstanding</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:2px;">All unpaid debt across all platforms</div>
+      </div>
+      <div style="font-size:20px;font-weight:700;color:#ff8080;" id="grand-debt">—</div>
+    </div>
+  </div>`;
+
+  el.innerHTML=html;
+
+  activePL.forEach(platform=>renderPayLaterList(platform));
+  activeCC.forEach(k=>renderCCList(k));
+  updateGrandDebt();
+}
+
+function renderPayLaterList(platform){
+  const el=document.getElementById(platform+'-list');
+  if(!el)return;
+  const entries=D.debts[platform]||[];
+  const MSHORT=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if(!entries.length){el.innerHTML='<div class="empty" style="padding:12px;">No entries yet. Add one below.</div>';return;}
+  let rem=0;
+  el.innerHTML=entries.map((d,i)=>{
+    const isPaid=D.paid[platform+'-bill-'+i];
+    if(!isPaid)rem+=d.amount;
+    const dateLabel=d.dueDay&&d.dueMonth?`${MSHORT[d.dueMonth]} ${d.dueDay}`:(d.due||'—');
+    return`<div class="debt-row" style="${isPaid?'opacity:.4;':''}">
+      <span class="dplat" style="${isPaid?'text-decoration:line-through;':''}">${dateLabel}</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="damt" style="${isPaid?'text-decoration:line-through;':''}">${fmt(d.amount)}</span>
+        <button onclick="toggleDebtPaid('${platform}-bill-${i}','${platform}')" style="font-size:11px;padding:3px 9px;border-radius:10px;border:1px solid ${isPaid?'var(--success)':'var(--border)'};background:${isPaid?'var(--success-light)':'none'};color:${isPaid?'var(--success)':'var(--text-hint)'};cursor:pointer;">${isPaid?'✓ Paid':'Mark paid'}</button>
+        <button onclick="deletePLEntry('${platform}',${i})" style="background:none;border:none;color:var(--text-hint);cursor:pointer;font-size:15px;">×</button>
+      </div>
+    </div>`;
+  }).join('');
+  const badge=document.getElementById(platform+'-badge');
+  if(badge)badge.textContent=fmt(rem)+' remaining';
+}
+
+function renderCCList(k){
+  const el=document.getElementById(k+'-list');
+  if(!el)return;
+  const entries=D.debts[k]||[];
+  if(!entries.length){el.innerHTML='<div class="empty" style="padding:12px;">No installment plans yet.</div>';return;}
+  let totalOwed=0;
+  el.innerHTML=entries.map((d,i)=>{
+    const paidCount=(D.ccInstPaid&&D.ccInstPaid[k]&&D.ccInstPaid[k][i])||0;
+    const remaining=d.total-paidCount;
+    const amtOwed=d.amount*remaining;
+    totalOwed+=amtOwed;
+    const pct=Math.round((paidCount/d.total)*100);
+    return`<div style="padding:11px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+        <span style="font-weight:600;font-size:13px;">${d.label}</span>
+        <span class="damt">${fmt(d.amount)}/mo</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">${paidCount}/${d.total} payments · ${remaining} remaining · Still owe ${fmt(amtOwed)}</div>
+      <div class="pbar-wrap" style="margin-bottom:7px;"><div class="pbar" style="width:${pct}%;background:${pct>=100?'var(--success)':'var(--accent)'}"></div></div>
+      <div style="display:flex;gap:7px;align-items:center;">
+        <button onclick="adjustCC('${k}',${i},-1)" style="width:24px;height:24px;border-radius:50%;border:1px solid var(--border);background:none;cursor:pointer;font-size:14px;">−</button>
+        <button onclick="adjustCC('${k}',${i},1)" class="btn btn-g btn-sm">+ Payment made</button>
+        <button onclick="deleteCCEntry('${k}',${i})" style="background:none;border:none;color:var(--text-hint);cursor:pointer;margin-left:auto;">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+  const badge=document.getElementById(k+'-badge');
+  if(badge)badge.textContent=fmt(totalOwed)+' owed';
+}
+
+function updateGrandDebt(){
+  let total=0;
+  ['shopee','gopay','kredivo','akulaku'].forEach(p=>{
+    if(CFG.paylater[p]){
+      (D.debts[p]||[]).forEach((d,i)=>{if(!D.paid[p+'-bill-'+i])total+=d.amount;});
+    }
+  });
+  ['cc1','cc2','cc3'].forEach(k=>{
+    if(CFG.cc[k]){
+      (D.debts[k]||[]).forEach((d,i)=>{
+        const paid=(D.ccInstPaid&&D.ccInstPaid[k]&&D.ccInstPaid[k][i])||0;
+        total+=d.amount*Math.max(0,d.total-paid);
+      });
+    }
+  });
+  const el=document.getElementById('grand-debt');
+  if(el)el.textContent='~'+fmt(total);
+}
+
+function toggleDebtPaid(key,platform){
+  D.paid[key]=!D.paid[key];
+  save();
+  renderPayLaterList(platform);
+  updateGrandDebt();
+  // Sync bills in month panels
+  MONTHS.forEach(m=>{
+    const el=document.getElementById('panel-'+m);
+    if(el&&el.classList.contains('active')){renderBills(m);updateSum(m);}
+  });
+}
+
+function adjustCC(k,i,delta){
+  if(!D.ccInstPaid)D.ccInstPaid={};
+  if(!D.ccInstPaid[k])D.ccInstPaid[k]={};
+  const entry=D.debts[k][i];
+  const cur=D.ccInstPaid[k][i]||0;
+  D.ccInstPaid[k][i]=Math.max(0,Math.min(entry.total,cur+delta));
+  save();renderCCList(k);updateGrandDebt();
+}
+
+function addPayLaterEntry(platform){
+  const name={shopee:'Shopee PayLater',gopay:'GoPay Later',kredivo:'Kredivo',akulaku:'Akulaku'}[platform];
+  // Build modal-like inline form
+  const containerId='pl-add-form-'+platform;
+  let existing=document.getElementById(containerId);
+  if(existing){existing.remove();return;}// toggle off
+
+  const listEl=document.getElementById(platform+'-list');
+  if(!listEl)return;
+
+  const formHTML=`<div id="${containerId}" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px;margin-top:8px;">
+    <div style="font-size:12px;font-weight:600;margin-bottom:10px;color:var(--text);">Add ${name} payment</div>
+    <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:10px;">Choose the due date — this will auto-appear in that month's Bills Due every year.</div>
+    <div class="form-row" style="margin-bottom:8px;">
+      <select class="sel" id="${platform}-new-day" style="max-width:90px;">
+        ${Array.from({length:28},(_,i)=>`<option value="${i+1}"${i+1===15?' selected':''}>${i+1}</option>`).join('')}
+      </select>
+      <select class="sel" id="${platform}-new-month">
+        ${['January','February','March','April','May','June','July','August','September','October','November','December'].map((m,i)=>`<option value="${i+1}">${m}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-row" style="margin-bottom:10px;">
+      <input class="inp" id="${platform}-new-amt" type="number" placeholder="Amount (Rp)" style="flex:1;">
+    </div>
+    <div style="display:flex;gap:7px;">
+      <button class="btn btn-g btn-sm" onclick="confirmAddPL('${platform}')">Add to Bills ✓</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('${containerId}').remove()">Cancel</button>
+    </div>
+  </div>`;
+  listEl.insertAdjacentHTML('afterend',formHTML);
+}
+
+function confirmAddPL(platform){
+  const day=parseInt(document.getElementById(platform+'-new-day').value);
+  const month=parseInt(document.getElementById(platform+'-new-month').value);
+  const amt=parseFloat(document.getElementById(platform+'-new-amt').value);
+  if(!amt||amt<=0)return alert('Please enter a valid amount.');
+  if(!D.debts[platform])D.debts[platform]=[];
+  D.debts[platform].push({dueDay:day,dueMonth:month,amount:amt});
+  save();
+  document.getElementById('pl-add-form-'+platform).remove();
+  renderDebt();
+  MONTHS.forEach(m=>{renderBills(m);updateSum(m);});
+}
+
+function deletePLEntry(platform,i){
+  if(!confirm('Delete this entry?'))return;
+  D.debts[platform].splice(i,1);
+  save();renderDebt();MONTHS.forEach(m=>renderBills(m));
+}
+
+function addCCInstallment(k){
+  const label=prompt('Installment name (e.g. iPhone 17 Pro Max, Melbourne ticket):');if(!label)return;
+  const amt=parseFloat(prompt('Monthly payment (Rp):'));if(!amt||amt<=0)return;
+  const total=parseInt(prompt('Total number of payments:'));if(!total||total<=0)return;
+  const started=parseInt(prompt('Starting month (1=Jan, 2=Feb, etc):'))||1;
+  if(!D.debts[k])D.debts[k]=[];
+  D.debts[k].push({label,amount:amt,total,started});
+  save();renderDebt();MONTHS.forEach(m=>buildMonthPanel(m));
+}
+
+function deleteCCEntry(k,i){
+  if(!confirm('Delete this installment plan?'))return;
+  D.debts[k].splice(i,1);
+  save();renderDebt();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EXPENDITURE
+// ═══════════════════════════════════════════════════════════════════════════
+function addShop(month){
+  const p=pfx(month);
+  const name=document.getElementById(p+'-sh-name').value.trim();
+  const amt=parseFloat(document.getElementById(p+'-sh-amt').value);
+  const cat=document.getElementById(p+'-sh-cat').value;
+  const fund=document.getElementById(p+'-sh-fund').value;
+  const type=document.getElementById(p+'-sh-type').value;
+  if(!name||!amt||amt<=0)return;
+  if(!D.shop)D.shop=[];
+  D.shop.unshift({name,amount:amt,month,cat,type,fund,id:Date.now()});
+  if(fund==='debit'){
+    if(!D.mandiriSpent)D.mandiriSpent={};
+    D.mandiriSpent[month]=(D.mandiriSpent[month]||0)+amt;
+    if(!D.mandiriLog)D.mandiriLog={};
+    if(!D.mandiriLog[month])D.mandiriLog[month]=[];
+    D.mandiriLog[month].push({amount:amt,shopId:D.shop[0].id});
+  }
+  save();
+  document.getElementById(p+'-sh-name').value='';
+  document.getElementById(p+'-sh-amt').value='';
+  renderShopInline(month);
+  renderAllocate();
+  renderMonthSummary(month);
+  renderAnnualSummary();
+}
+
+function renderShopInline(month){
+  const p=pfx(month);
+  const listEl=document.getElementById(p+'-sh-list');
+  const totEl=document.getElementById(p+'-exp-total');
+  const summaryEl=document.getElementById(p+'-sh-summary');
+  const summaryText=document.getElementById(p+'-sh-summary-text');
+  if(!listEl)return;
+  const entries=(D.shop||[]).filter(e=>e.month===month);
+  let total=0;entries.forEach(e=>total+=e.amount);
+  if(totEl)totEl.textContent=entries.length>0?fmt(total):'';
+
+  if(!entries.length){
+    listEl.innerHTML='';listEl.style.display='none';
+    if(summaryEl)summaryEl.style.display='none';
+    return;
+  }
+
+  const debtAmt=entries.filter(e=>['shopee','gopay','kredivo','akulaku'].includes(e.fund)).reduce((a,e)=>a+e.amount,0);
+  const wantAmt=entries.filter(e=>e.type==='want').reduce((a,e)=>a+e.amount,0);
+  const wantPct=total>0?Math.round(wantAmt/total*100):0;
+  const debtPct=total>0?Math.round(debtAmt/total*100):0;
+
+  if(summaryEl){
+    summaryEl.style.display='block';
+    let warnings='';
+    if(debtPct>=40)warnings+=` <span style="background:var(--danger);color:white;font-size:10px;font-weight:600;padding:2px 6px;border-radius:10px;">⚠ ${debtPct}% PayLater</span>`;
+    if(wantPct>=70)warnings+=` <span style="background:var(--warning);color:white;font-size:10px;font-weight:600;padding:2px 6px;border-radius:10px;">⚠ ${wantPct}% wants</span>`;
+    if(summaryText)summaryText.innerHTML=`${entries.length} purchases · ${fmt(total)}${warnings}`;
+  }
+
+  if(listEl.style.display==='none')return;
+  const getFundLabel=(fund)=>{
+    if(fund==='debit')return CFG.ewallet?'Debit / '+CFG.ewallet:'Debit Card / E-Wallet';
+    if(fund==='cc1')return CFG.cc1Name||'Credit Card 1';
+    if(fund==='cc2')return CFG.cc2Name||'Credit Card 2';
+    if(fund==='cc3')return CFG.cc3Name||'Credit Card 3';
+    return FUNDS_DEFAULT[fund]||fund;
+  };
+  const isPayLater=(f)=>['shopee','gopay','kredivo','akulaku'].includes(f);
+
+  listEl.innerHTML=entries.map(e=>`
+    <div class="sle" style="${isPayLater(e.fund)?'border-left:2px solid var(--danger);padding-left:8px;':''}">
+      <div class="sle-left">
+        <div class="sle-name">${e.name}</div>
+        <div class="sle-meta">${CATS[e.cat]||e.cat} · <span style="color:${FUND_COLORS[e.fund]||'var(--text-muted)'};font-weight:500;">${getFundLabel(e.fund)}</span></div>
+      </div>
+      <div class="sle-right">
+        <div class="sle-amt" style="${isPayLater(e.fund)?'color:var(--danger);':''}">${fmt(e.amount)}</div>
+        <div class="sle-type ${e.type}">${e.type==='need'?'Need':'Want'}</div>
+      </div>
+      <button onclick="delShop(${e.id})" style="background:none;border:none;color:var(--text-hint);cursor:pointer;font-size:16px;padding:0 4px;margin-left:3px;">×</button>
+    </div>`).join('');
+}
+
+function toggleExpList(month){
+  const p=pfx(month);
+  const listEl=document.getElementById(p+'-sh-list');
+  const summaryEl=document.getElementById(p+'-sh-summary');
+  if(!listEl)return;
+  const isOpen=listEl.style.display!=='none';
+  if(isOpen){
+    listEl.style.display='none';
+    const span=summaryEl&&summaryEl.querySelector('span:last-child');
+    if(span)span.textContent='tap to view ↓';
+  } else {
+    listEl.style.display='block';
+    const span=summaryEl&&summaryEl.querySelector('span:last-child');
+    if(span)span.textContent='tap to hide ↑';
+    renderShopInline(month);
+  }
+}
+
+function delShop(id){
+  const entry=(D.shop||[]).find(e=>e.id===id);
+  if(entry&&entry.fund==='debit'){
+    D.mandiriSpent[entry.month]=Math.max(0,(D.mandiriSpent[entry.month]||0)-entry.amount);
+  }
+  const month=entry?entry.month:null;
+  D.shop=(D.shop||[]).filter(e=>e.id!==id);
+  save();
+  if(month){renderShopInline(month);renderMonthSummary(month);}
+  renderAnnualSummary();renderAllocate();
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// SAVINGS
+// ═══════════════════════════════════════════════════════════════════════════
+function addSavings(goalId,month){
+  const p=pfx(month);
+  const inp=document.getElementById(p+'-sav-'+goalId+'-inp');
+  const val=parseFloat(inp.value);if(!val||val<=0)return;
+  if(!D.savings)D.savings={};
+  if(!D.savings[goalId])D.savings[goalId]={};
+  if(!D.savings[goalId][month])D.savings[goalId][month]={total:0,log:[]};
+  D.savings[goalId][month].total+=val;
+  D.savings[goalId][month].log.push(val);
+  save();inp.value='';
+  updSavingsForGoal(goalId,month);
+  renderAnnualSummary();
+}
+
+function undoSavings(goalId,month){
+  if(!D.savings||!D.savings[goalId]||!D.savings[goalId][month])return;
+  const log=D.savings[goalId][month].log;
+  if(!log||!log.length)return;
+  const last=log.pop();
+  D.savings[goalId][month].total=Math.max(0,D.savings[goalId][month].total-last);
+  save();updSavingsForGoal(goalId,month);renderAnnualSummary();
+}
+
+function getTotalSavedForGoal(goalId){
+  if(!D.savings||!D.savings[goalId])return 0;
+  return Object.values(D.savings[goalId]).reduce((a,v)=>a+(v.total||0),0);
+}
+
+function updSavingsForGoal(goalId,month){
+  const p=pfx(month);
+  const total=(D.savings&&D.savings[goalId]&&D.savings[goalId][month])?D.savings[goalId][month].total:0;
+  const amtEl=document.getElementById(p+'-sav-'+goalId+'-amt');
+  const barEl=document.getElementById(p+'-sav-'+goalId+'-bar');
+  if(amtEl)amtEl.textContent=fmt(total);
+  if(goalId==='emg'){
+    if(barEl)barEl.style.width=Math.min((total/Math.max(1,CFG.emgTarget/Math.max(1,13-CFG.emgStart)))*100,100)+'%';
+  } else {
+    const goal=CFG.goals.find(g=>g.id===goalId);
+    if(goal){
+      const monthly=Math.ceil(goal.target/Math.max(1,goal.end-goal.start+1));
+      if(barEl)barEl.style.width=Math.min((total/monthly)*100,100)+'%';
+    }
+  }
+}
+
+function updAllSavingsForMonth(month){
+  CFG.goals.forEach(g=>updSavingsForGoal(g.id,month));
+  if(CFG.hasEmg)updSavingsForGoal('emg',month);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// HONEST TRUTH ENGINE — BRUTAL, SPECIFIC, PARAGRAPH-FORM
+// ═══════════════════════════════════════════════════════════════════════════
+function renderMonthSummary(month){
+  const p=pfx(month);
+  const el=document.getElementById(p+'-truth-body');
+  if(!el)return;
+  const sh=(D.shop||[]).filter(e=>e.month===month);
+  const extra=D.extra[month]||0;
+  const baseIncome=CFG.salary+(CFG.hasAllowance?CFG.allowance:0);
+  const income=baseIncome+extra;
+  const bills=getBillsForMonth(month);
+  const totalBills=bills.reduce((a,b)=>a+b.amount,0);
+  const afterBills=income-totalBills;
+  const totalSpent=sh.reduce((a,e)=>a+e.amount,0);
+  const wantSpent=sh.filter(e=>e.type==='want').reduce((a,e)=>a+e.amount,0);
+  const needSpent=sh.filter(e=>e.type==='need').reduce((a,e)=>a+e.amount,0);
+  const debtSpent=sh.filter(e=>['shopee','gopay','kredivo','akulaku'].includes(e.fund)).reduce((a,e)=>a+e.amount,0);
+  const ccSpent=sh.filter(e=>['cc1','cc2','cc3'].includes(e.fund)).reduce((a,e)=>a+e.amount,0);
+  const debitSpent=sh.filter(e=>e.fund==='debit').reduce((a,e)=>a+e.amount,0);
+  const wantPct=totalSpent>0?Math.round(wantSpent/totalSpent*100):0;
+  const debtPct=totalSpent>0?Math.round(debtSpent/totalSpent*100):0;
+  const mon=month.charAt(0).toUpperCase()+month.slice(1);
+
+  // Savings this month
+  let savedThisMonth=0;
+  CFG.goals.forEach(g=>{
+    const mNum=MONTH_NUM[month];
+    if(mNum>=g.start&&mNum<=g.end){
+      savedThisMonth+=(D.savings&&D.savings[g.id]&&D.savings[g.id][month])?D.savings[g.id][month].total:0;
+    }
+  });
+  if(CFG.hasEmg&&MONTH_NUM[month]>=CFG.emgStart){
+    savedThisMonth+=(D.savings&&D.savings.emg&&D.savings.emg[month])?D.savings.emg[month].total:0;
+  }
+
+  const totalCCInstallments=bills.filter(b=>['cc1','cc2','cc3'].includes(b.platform)).reduce((a,b)=>a+b.amount,0);
+  const totalObligations=bills.filter(b=>b.platform==='obligation').reduce((a,b)=>a+b.amount,0);
+  const totalPL=bills.filter(b=>['shopee','gopay','kredivo','akulaku'].includes(b.platform)).reduce((a,b)=>a+b.amount,0);
+  const biggestPurchase=sh.length?sh.reduce((a,e)=>e.amount>a.amount?e:a,sh[0]):null;
+
+  if(!sh.length&&!extra){
+    el.textContent='Log your spending and any extra income to see your honest monthly summary here.';
+    return;
+  }
+
+  // ── CATEGORY BREAKDOWN ─────────────────────────────────────────────────
+  const catTotals={};sh.forEach(e=>{catTotals[e.cat]=(catTotals[e.cat]||0)+e.amount;});
+  const catEntries=Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+  let catHTML='';
+  if(catEntries.length>0){
+    const topCat=catEntries[0];
+    const topPct=totalSpent>0?Math.round(topCat[1]/totalSpent*100):0;
+    catHTML=`<div style="margin-bottom:12px;">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:rgba(255,255,255,.35);margin-bottom:8px;">Where your money went</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+        ${catEntries.map(([cat,amt])=>{
+          const pct=totalSpent>0?Math.round(amt/totalSpent*100):0;
+          const isTop=cat===topCat[0];
+          return`<div style="background:rgba(255,255,255,${isTop?'.14':'.06'});border-radius:20px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px;">
+            <span style="font-size:11px;color:${CCOLS[cat]||'rgba(255,255,255,.6)'};font-weight:600;">${CATS[cat]||cat}</span>
+            <span style="font-size:11px;color:rgba(255,255,255,.45);">${fmt(amt)}</span>
+            ${isTop?`<span style="font-size:10px;background:var(--danger);color:white;padding:1px 5px;border-radius:8px;font-weight:700;">#1 · ${pct}%</span>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.45);">Most spent on <span style="color:${CCOLS[topCat[0]]||'white'};font-weight:600;">${CATS[topCat[0]]||topCat[0]}</span> — ${fmt(topCat[1])} (${topPct}% of personal spending)</div>
+    </div>`;
+  }
+
+  // ── INSIGHT CARDS ──────────────────────────────────────────────────────
+  const insights=[];
+  if(extra>0){
+    insights.push({ico:'💼',col:'g',title:`${mon}: Extra income +${fmtS(extra)}`,body:`${fmtS(extra)} on top of your base salary. Total take-home this month: ${fmt(income)}. Whether you kept it or spent it tells the real story.`});
+  }
+  if(totalSpent>0){
+    insights.push({ico:'⚖',col:debtPct>30?'r':wantPct>60?'a':'g',title:`Spending split: ${100-debtPct-Math.round(ccSpent/totalSpent*100)}% own cash · ${Math.round(ccSpent/totalSpent*100)}% CC · ${debtPct}% PayLater`,body:`Own money: ${fmt(debitSpent)} · Credit card: ${fmt(ccSpent)} · PayLater: ${fmt(debtSpent)}. ${debtPct>30?'More than a third on credit — that\'s worth pausing on.':debtPct>0?'Some PayLater use this month.':'No PayLater used. That\'s exactly right.'}`});
+  }
+  if(biggestPurchase){
+    const isPayLater=['shopee','gopay','kredivo','akulaku'].includes(biggestPurchase.fund);
+    insights.push({ico:'🛒',col:biggestPurchase.amount>1500000?'r':biggestPurchase.amount>700000?'a':'g',title:`Biggest purchase: ${fmt(biggestPurchase.amount)}`,body:`"${biggestPurchase.name}" (${CATS[biggestPurchase.cat]||biggestPurchase.cat})${isPayLater?' — paid on PayLater':biggestPurchase.fund==='debit'?' — paid from your own account':` — on ${CFG[biggestPurchase.fund+'Name']||biggestPurchase.fund}`}. ${biggestPurchase.type==='need'?'Tagged as a need.':'Tagged as a want. Was it planned?'}`});
+  }
+  if(savedThisMonth>0){
+    insights.push({ico:'🏦',col:'g',title:`Saved this month: ${fmt(savedThisMonth)}`,body:`You actively moved money to your savings goals. This is the number that compounds quietly while you live your life.`});
+  }
+  if(totalCCInstallments>0){
+    insights.push({ico:'💳',col:'a',title:`CC installments: ${fmt(totalCCInstallments)}/mo committed`,body:`This is locked. It goes out regardless of how the month went. Every installment paid on time protects your credit score and your peace of mind.`});
+  }
+
+  const insHTML=insights.map(ins=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:10px;background:rgba(255,255,255,.06);border-radius:var(--radius-sm);margin-bottom:7px;">
+    <div style="width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">${ins.ico}</div>
+    <div>
+      <div style="font-size:12px;font-weight:600;color:white;margin-bottom:2px;">${ins.title}</div>
+      <div style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.55;">${ins.body}</div>
+    </div>
+  </div>`).join('');
+
+  // ── BRUTAL HONEST TRUTH (paragraph form) ──────────────────────────────
+  const parts=[];
+
+  // Income reality check
+  if(extra>0){
+    const extraKept=savedThisMonth>0?Math.min(extra,savedThisMonth):0;
+    const extraSpentOnWants=Math.min(extra,wantSpent);
+    if(savedThisMonth>=extra*0.4){
+      parts.push(`${mon}, you brought in ${fmt(extra)} in extra income and actually put a meaningful chunk of it toward your goals — ${fmt(savedThisMonth)} saved. That's the right reflex. Bonus money is easy to treat as spending money. You didn't. That's a real financial choice, not an accident.`);
+    } else if(extra>0&&savedThisMonth<extra*0.1){
+      parts.push(`${mon}: ${fmt(extra)} came in as extra income on top of your salary. And yet, looking at what survived, almost none of it made it to savings. This is how people earn well and still feel like they're barely getting ahead — every time income goes up, lifestyle quietly expands to meet it. Bonus income is not guaranteed. Your base salary is what you can plan with. The rest should go toward your goals before it disappears into daily life.`);
+    } else {
+      parts.push(`${mon}: ${fmt(extra)} in extra income. Some of it was saved, some was spent. The discipline test is always the same — when money you didn't expect arrives, where does it actually go?`);
+    }
+  }
+
+  // Spending truth
+  if(totalSpent>0){
+    if(wantPct>70&&debtPct>30){
+      parts.push(`${wantPct}% of your personal spending this month went to wants, and ${debtPct}% of that was financed through PayLater or credit. Think about what that means: you bought things you desired, not things you needed, using money you hadn't earned yet. Every one of those swipes arrives as a bill in a future month when you'll already be running your usual obligations. It doesn't feel like borrowing in the moment. That's exactly the problem.`);
+    } else if(wantPct>70){
+      parts.push(`${wantPct}% of your logged spending this month was on wants. Out of every Rp 10 you spent on yourself, Rp ${Math.round(wantPct/10)} went to something you desired rather than needed. That's not automatically a problem — if your obligations are covered and your savings are on track, spending on yourself is fine. But it's worth asking: were all of those purchases planned, or did the month just happen to you?`);
+    } else if(wantPct>50){
+      parts.push(`Just over half your personal spending — ${wantPct}% — went to wants this month. Your obligations are covered and savings are running, so this isn't a red flag. But it's worth knowing: ${fmt(wantSpent)} left your account for things you chose to have, not things you had to have.`);
+    } else if(wantPct<=30&&totalSpent>0){
+      parts.push(`${wantPct}% wants this month — most of what you spent went toward actual needs. This is what a disciplined spending month looks like. It doesn't mean you're restricting yourself. It means your money has a direction.`);
+    }
+
+    if(debtSpent>0&&debtPct>20){
+      parts.push(`You added ${fmt(debtSpent)} in new PayLater debt this month. If you also paid a PayLater bill, your actual outstanding balance may have barely moved — you're paying one end while filling the other. A PayLater balance that never goes to zero isn't a payment tool. It's a ceiling you keep bumping your head on.`);
+    } else if(debtSpent>0){
+      parts.push(`${fmt(debtSpent)} went on PayLater this month. Low, but not zero. Every PayLater purchase is a future bill — log it, pay it on time, and don't let the small ones pile up quietly.`);
+    }
+  }
+
+  // Bills vs income reality
+  if(totalBills>income*0.55){
+    parts.push(`Your fixed obligations this month — KPR, car, CC installments, bills — came to ${fmt(totalBills)}, which is ${Math.round(totalBills/income*100)}% of your income before you spent a single rupiah on living. That's a heavy structure. It doesn't mean you're in trouble, but it means your margin for error each month is slim. One surprise expense doesn't have many places to go.`);
+  } else if(totalBills>0&&totalBills<income*0.45){
+    parts.push(`Your committed obligations — ${fmt(totalBills)} — sit at ${Math.round(totalBills/income*100)}% of your income. That leaves real room for savings and daily life. The structure you've built is manageable. Keep it that way.`);
+  }
+
+  // Savings reality
+  if(savedThisMonth===0&&sh.length>0){
+    parts.push(`No savings were logged this month. Your obligations were covered — that matters — but building wealth requires the savings line to move too. Even ${fmtS(500000)} into your emergency fund or Melbourne trip would have been something. A month of zero savings progress is fine once. Make it a pattern and your goals keep drifting forward.`);
+  } else if(savedThisMonth>0&&savedThisMonth>=income*0.1){
+    parts.push(`${fmt(savedThisMonth)} saved this month. That's ${Math.round(savedThisMonth/income*100)}% of your total income put aside before it could be spent. This is the part of the plan that actually changes your future. The rest is maintenance.`);
+  }
+
+  // Leftover check
+  const theoretical=afterBills-totalSpent-savedThisMonth;
+  if(theoretical>1000000){
+    parts.push(`After bills, spending, and savings — there's roughly ${fmt(theoretical)} in your account that's unaccounted for in this tracker. If it didn't go to savings, it went somewhere. Cash that isn't tracked is cash that disappears.`);
+  }
+
+  const brutalHTML=parts.length>0?`
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:12px;">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:rgba(255,255,255,.3);margin-bottom:10px;">The honest truth</div>
+      <div style="font-size:12.5px;color:rgba(255,255,255,.68);line-height:1.9;">${parts.join('<br><br>')}</div>
+    </div>`:
+    `<div style="font-size:12.5px;color:rgba(255,255,255,.45);margin-top:8px;">Log more spending entries to unlock a deeper summary.</div>`;
+
+  el.innerHTML=catHTML+insHTML+brutalHTML;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ANNUAL RECAP
+// ═══════════════════════════════════════════════════════════════════════════
+function renderAnnualSummary(){
+  const el=document.getElementById('annual-body');
+  if(!el)return;
+  const sh=D.shop||[];
+  const baseIncome=CFG.salary+(CFG.hasAllowance?CFG.allowance:0);
+
+  const monthData=MONTHS.map(m=>{
+    const extra=D.extra[m]||0;
+    const income=baseIncome+extra;
+    const bills=getBillsForMonth(m);
+    const committed=bills.reduce((a,b)=>a+b.amount,0);
+    const entries=sh.filter(e=>e.month===m);
+    const spent=entries.reduce((a,e)=>a+e.amount,0);
+    const plSpent=entries.filter(e=>['shopee','gopay','kredivo','akulaku'].includes(e.fund)).reduce((a,e)=>a+e.amount,0);
+    const wantSpent=entries.filter(e=>e.type==='want').reduce((a,e)=>a+e.amount,0);
+    const catTotals={};entries.forEach(e=>{catTotals[e.cat]=(catTotals[e.cat]||0)+e.amount;});
+    const topCat=Object.entries(catTotals).sort((a,b)=>b[1]-a[1])[0];
+    return{m,label:MONTH_SHORT[m],income,committed,spent,extra,plSpent,wantSpent,hasData:extra>0||spent>0||committed>0,topCat};
+  });
+
+  const active=monthData.filter(d=>d.hasData);
+  if(!active.length){
+    el.innerHTML='<div class="empty" style="padding:40px 0;">Start logging data across months — your 2026 recap builds automatically.</div>';
+    return;
+  }
+
+  const totalIncome=active.reduce((a,d)=>a+d.income,0);
+  const totalExtra=active.reduce((a,d)=>a+d.extra,0);
+  const totalSpent=active.reduce((a,d)=>a+d.spent,0);
+  const totalPL=active.reduce((a,d)=>a+d.plSpent,0);
+  const totalWant=active.reduce((a,d)=>a+d.wantSpent,0);
+  const wantPct=totalSpent>0?Math.round(totalWant/totalSpent*100):0;
+  const plPct=totalSpent>0?Math.round(totalPL/totalSpent*100):0;
+  const maxIncome=Math.max(...active.map(d=>d.income),1);
+
+  // Savings totals
+  const totalSavings={};
+  CFG.goals.forEach(g=>{totalSavings[g.id]=getTotalSavedForGoal(g.id);});
+  const totalEmg=getTotalSavedForGoal('emg');
+
+  // Cat breakdown
+  const catTotals={};sh.forEach(e=>{catTotals[e.cat]=(catTotals[e.cat]||0)+e.amount;});
+  const catEntries=Object.entries(catTotals).sort((a,b)=>b[1]-a[1]);
+
+  const section=(title,html)=>`<div class="ann-section"><div class="ann-section-title">${title}</div>${html}</div>`;
+
+  const glance=section('Year at a Glance',`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="background:var(--success-light);border:1px solid var(--success);border-radius:var(--radius-sm);padding:12px;">
+        <div style="font-size:9.5px;color:var(--success);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Total income</div>
+        <div style="font-size:20px;font-weight:700;color:var(--success);">${fmtS(totalIncome)}</div>
+        <div style="font-size:11px;color:var(--success);opacity:.7;">${active.length} months · +${fmtS(totalExtra)} extra</div>
+      </div>
+      <div style="background:var(--danger-light);border:1px solid var(--danger);border-radius:var(--radius-sm);padding:12px;">
+        <div style="font-size:9.5px;color:var(--danger);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Personal spending</div>
+        <div style="font-size:20px;font-weight:700;color:var(--danger);">${fmtS(totalSpent)}</div>
+        <div style="font-size:11px;color:var(--danger);opacity:.7;">${totalIncome>0?Math.round(totalSpent/totalIncome*100):0}% of income</div>
+      </div>
+      <div style="background:var(--purple-light);border:1px solid var(--purple);border-radius:var(--radius-sm);padding:12px;">
+        <div style="font-size:9.5px;color:var(--purple);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">On PayLater / Credit</div>
+        <div style="font-size:20px;font-weight:700;color:var(--purple);">${fmtS(totalPL)}</div>
+        <div style="font-size:11px;color:var(--purple);opacity:.7;">${plPct}% of spending</div>
+      </div>
+      <div style="background:var(--gold-light);border:1px solid var(--gold);border-radius:var(--radius-sm);padding:12px;">
+        <div style="font-size:9.5px;color:var(--gold-dark);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;">Saved across all goals</div>
+        <div style="font-size:20px;font-weight:700;color:var(--gold-dark);">${fmtS(totalEmg+Object.values(totalSavings).reduce((a,v)=>a+v,0))}</div>
+        <div style="font-size:11px;color:var(--gold-dark);opacity:.7;">${CFG.goals.length+1} savings goals</div>
+      </div>
+    </div>`);
+
+  const bars=section('Month by Month',
+    MONTHS.map(m=>{
+      const d=monthData.find(x=>x.m===m);
+      if(!d.hasData)return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;opacity:.25;">
+        <div style="width:28px;font-size:10px;color:var(--text-muted);font-weight:600;">${MONTH_SHORT[m]}</div>
+        <div style="flex:1;height:14px;background:var(--surface2);border-radius:3px;"></div>
+      </div>`;
+      const incPct=Math.round(d.income/maxIncome*100);
+      const spPct=d.spent>0?Math.round(d.spent/maxIncome*100):0;
+      const plPct2=d.plSpent>0?Math.round(d.plSpent/maxIncome*100):0;
+      return`<div style="margin-bottom:7px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="width:28px;font-size:10px;font-weight:600;">${MONTH_SHORT[m]}</div>
+          <div style="flex:1;position:relative;height:16px;background:var(--surface2);border-radius:3px;overflow:hidden;">
+            <div style="position:absolute;height:100%;background:var(--success-light);width:${incPct}%;"></div>
+            <div style="position:absolute;height:100%;background:var(--danger);opacity:.55;width:${spPct}%;"></div>
+            ${plPct2>0?`<div style="position:absolute;height:100%;background:var(--purple);opacity:.7;width:${plPct2}%;"></div>`:''}
+          </div>
+          <div style="width:55px;font-size:10px;text-align:right;color:var(--text-muted);">${d.spent>0?fmtS(d.spent):'—'}</div>
+        </div>
+        ${d.extra>0?`<div style="font-size:10px;color:var(--success);margin-left:36px;margin-top:1px;">+${fmtS(d.extra)} extra</div>`:''}
+      </div>`;
+    }).join(''));
+
+  const cats=catEntries.length>0?section('Spending by Category',
+    catEntries.map(([cat,amt],i)=>{
+      const pct=totalSpent>0?Math.round(amt/totalSpent*100):0;
+      return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+        <div style="width:22px;height:22px;border-radius:50%;background:${CCOLS[cat]||'var(--text-hint)'};display:flex;align-items:center;justify-content:center;font-size:9.5px;color:white;font-weight:700;flex-shrink:0;">${i+1}</div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;">
+            <span style="font-weight:${i===0?700:500};">${CATS[cat]||cat}${i===0?' 👑':''}</span>
+            <span style="font-weight:600;color:${CCOLS[cat]||'var(--text-muted)'};">${fmt(amt)}</span>
+          </div>
+          <div class="pbar-wrap"><div class="pbar" style="width:${pct}%;background:${CCOLS[cat]||'var(--text-hint)'}"></div></div>
+        </div>
+      </div>`}).join('')):'' ;
+
+  const savingsSection=section('Savings Progress',
+    [
+      ...CFG.goals.map(g=>{
+        const saved=getTotalSavedForGoal(g.id);
+        const pct=Math.min(Math.round(saved/g.target*100),100);
+        return`<div style="background:linear-gradient(135deg,${g.color},${g.color}cc);border-radius:var(--radius-sm);padding:13px;margin-bottom:8px;color:white;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-size:14px;font-weight:600;">${g.icon} ${g.name}</span>
+            <span style="font-size:13px;font-weight:700;">${fmtS(saved)} / ${fmtS(g.target)}</span>
+          </div>
+          <div class="sav-bar-wrap"><div class="sav-bar" style="width:${pct}%;background:rgba(255,255,255,.7);"></div></div>
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:4px;">${pct}% of target</div>
+        </div>`;
+      }),
+      CFG.hasEmg?`<div style="background:linear-gradient(135deg,#1a3a2a,#0d2a1a);border-radius:var(--radius-sm);padding:13px;margin-bottom:8px;color:white;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:14px;font-weight:600;">🛡 Emergency Fund</span>
+          <span style="font-size:13px;font-weight:700;color:#9FE1CB;">${fmtS(totalEmg)} / ${fmtS(CFG.emgTarget)}</span>
+        </div>
+        <div class="sav-bar-wrap"><div class="sav-bar" style="width:${Math.min(Math.round(totalEmg/CFG.emgTarget*100),100)}%;background:#9FE1CB;"></div></div>
+      </div>`:''
+    ].join(''));
+
+  // ── HABITS & IMPROVEMENTS ─────────────────────────────────────────────
+  const habits=[];
+  const improvs=[];
+  const totalAllSaved=totalEmg+Object.values(totalSavings).reduce((a,v)=>a+v,0);
+  const totalCCOwed=Object.keys(CFG.cc).filter(k=>CFG.cc[k]).reduce((a,k)=>{
+    return a+(D.debts[k]||[]).reduce((b,d,i)=>{
+      const paid=(D.ccInstPaid&&D.ccInstPaid[k]&&D.ccInstPaid[k][i])||0;
+      return b+d.amount*Math.max(0,d.total-paid);
+    },0);
+  },0);
+  const totalPLOutstanding=Object.keys(CFG.paylater).filter(k=>CFG.paylater[k]).reduce((a,k)=>{
+    return a+(D.debts[k]||[]).reduce((b,d,i)=>b+(D.paid[k+'-bill-'+i]?0:d.amount),0);
+  },0);
+
+  if(plPct>30)habits.push({ico:'🔄',title:'PayLater dependency',body:`${plPct}% of your personal spending went on PayLater this year. That means more than one in every three rupiahs you spent on yourself was money you didn't have yet. PayLater feels free until it stacks — and stacked PayLater bills arriving in months where your obligations are already heavy is exactly how people feel like they can never catch a breath.`});
+  if(wantPct>65)habits.push({ico:'🛍',title:'Wants-driven spending',body:`${wantPct}% of logged purchases were wants — things you chose to have, not things life required. That's ${fmt(totalWant)} across the year on desire. There's nothing wrong with spending on yourself, but ${wantPct}% wants tells you that most of your discretionary choices went toward the moment rather than toward the goal.`});
+  if(totalExtra>0&&totalAllSaved<totalExtra*0.2)habits.push({ico:'💨',title:'Extra income that evaporated',body:`You earned ${fmt(totalExtra)} in extra income on top of your base salary across the tracked months. Less than 20% of it became savings. Extra income is the easiest money to save because you were already living without it — and the easiest to spend because it feels like a bonus. The version of you who saves windfall income is the one who actually gets ahead faster.`});
+
+  if(totalAllSaved>0)improvs.push({ico:'📈',title:`${fmt(totalAllSaved)} moved to savings`,body:`This is real. You didn't just earn money and pay bills — you deliberately moved ${fmt(totalAllSaved)} toward goals that matter to you. The Melbourne trip, the emergency fund, the birthday gift. Those didn't fund themselves. That was a choice you made, month after month.`});
+  if(totalCCOwed>0)improvs.push({ico:'💳',title:'CC installments — on track',body:`You have ${fmt(totalCCOwed)} still owed in CC installments, which means you're running structured debt — the kind you knew about before you bought, with a fixed monthly payment and a known end date. That's categorically different from PayLater debt. Every monthly payment keeps you current and builds your credit history.`});
+  if(active.length>=3)improvs.push({ico:'📊',title:`${active.length} months tracked`,body:`Most people who start a finance tracker abandon it within a few weeks. You've tracked ${active.length} months. That habit alone — the willingness to look at the numbers honestly — is the thing that separates people who plan from people who just hope. You're in the first group now.`});
+
+  const habitsHTML=habits.length>0?section('What This Year Revealed — Honest Observations',
+    habits.map(h=>`<div style="display:flex;gap:10px;padding:11px;background:var(--danger-light);border:1px solid #F5C1C1;border-radius:var(--radius-sm);margin-bottom:8px;">
+      <div style="font-size:18px;flex-shrink:0;">${h.ico}</div>
+      <div><div style="font-size:12.5px;font-weight:700;color:var(--danger);margin-bottom:3px;">${h.title}</div><div style="font-size:12px;color:var(--text-muted);line-height:1.65;">${h.body}</div></div>
+    </div>`).join('')):'' ;
+
+  const improvsHTML=improvs.length>0?section('What You Actually Got Right',
+    improvs.map(h=>`<div style="display:flex;gap:10px;padding:11px;background:var(--success-light);border:1px solid var(--success);border-radius:var(--radius-sm);margin-bottom:8px;">
+      <div style="font-size:18px;flex-shrink:0;">${h.ico}</div>
+      <div><div style="font-size:12.5px;font-weight:700;color:var(--success);margin-bottom:3px;">${h.title}</div><div style="font-size:12px;color:var(--text-muted);line-height:1.65;">${h.body}</div></div>
+    </div>`).join('')):'' ;
+
+  // ── FULL ANNUAL VERDICT (paragraph form, brutal) ───────────────────────
+  let verdictParagraphs=[];
+
+  if(active.length<3){
+    verdictParagraphs.push(`Only ${active.length} month${active.length>1?'s':''} of data so far. The honest truth needs more months to form properly. Keep logging — every entry you add makes this summary sharper and more accurate.`);
+  } else {
+    // Opening: income reality
+    verdictParagraphs.push(`${active.length} months tracked. ${fmt(totalIncome)} earned. You came in with ${fmt(CFG.salary+(CFG.hasAllowance?CFG.allowance:0))} in base salary every month${totalExtra>0?`, plus ${fmt(totalExtra)} in extra income across the year`:''}. That's your foundation — and it's a solid one.`);
+
+    // Obligations truth
+    const avgObligations=active.reduce((a,d)=>a+d.committed,0)/active.length;
+    const oblRatio=totalIncome>0?Math.round(avgObligations/(CFG.salary+(CFG.hasAllowance?CFG.allowance:0))*100):0;
+    if(oblRatio>55){
+      verdictParagraphs.push(`Your fixed obligations — KPR, car installment, CC cicilan, BPJS — averaged ${fmt(avgObligations)} per month, which is ${oblRatio}% of your base salary before you make a single personal choice about money. That's a heavy structure. You're carrying the weight of big commitments: a home, a car, and ambitions financed on installment. It works as long as your income is stable. The emergency fund you're building isn't optional — it's the thing that makes this structure survivable when something goes sideways.`);
+    } else {
+      verdictParagraphs.push(`Your fixed obligations averaged ${fmt(avgObligations)} per month — ${oblRatio}% of your base salary. That's a manageable structure. You've taken on real commitments (KPR, car, CC installments) without overstretching yourself. That's not easy to get right, and you got it right.`);
+    }
+
+    // Spending truth
+    if(totalSpent>0){
+      if(wantPct>65&&plPct>25){
+        verdictParagraphs.push(`On personal spending: ${fmt(totalSpent)} logged across the year, with ${wantPct}% of that on wants and ${plPct}% on PayLater or credit. The pattern here is spending first and figuring out the math later. The month always gets covered — the bills go out, the installments run — but the discretionary spending, the wants, the PayLater swipes, those represent a habit of reaching for money before you've earned it. It's not catastrophic. But it's the thing most likely to become a problem as your obligations grow.`);
+      } else if(wantPct>50&&plPct<15){
+        verdictParagraphs.push(`Personal spending: ${fmt(totalSpent)} across the year, ${wantPct}% on wants, ${plPct}% on PayLater. Majority wants, but mostly funded from your own account — that's an important distinction. You're spending on yourself, but with your own money. The question is whether the leftover after wants was enough to hit your savings targets every month.`);
+      } else if(wantPct<=40){
+        verdictParagraphs.push(`Personal spending came to ${fmt(totalSpent)} across ${active.length} months, with ${wantPct}% on wants and ${100-wantPct}% on actual needs. That's a disciplined profile. Most of what you spent had a purpose. This is not a person who buys things impulsively — this is someone who knows the difference between a want and a need, and defaults to need.`);
+      }
+    }
+
+    // Savings reality
+    if(totalAllSaved>0){
+      const melbourneGoal=CFG.goals.find(g=>g.name.toLowerCase().includes('melbourne')||g.name.toLowerCase().includes('trip'));
+      const melbSaved=melbourneGoal?getTotalSavedForGoal(melbourneGoal.id):0;
+      verdictParagraphs.push(`Savings: ${fmt(totalAllSaved)} moved to goals this year — emergency fund, ${CFG.goals.map(g=>g.name).join(', ')}. ${melbSaved>0?`The Melbourne trip alone has ${fmt(melbSaved)} behind it.`:''} This is the number that actually builds a future. Bills and obligations keep you standing. Savings move you forward.`);
+    } else if(active.length>=3){
+      verdictParagraphs.push(`Savings across the tracked months: essentially zero logged. Your obligations are running, your bills are covered — but wealth doesn't happen from paying bills. It happens from the gap between what you earn and what you spend, consistently moved somewhere it can grow. Right now, that gap isn't showing up in the numbers.`);
+    }
+
+    // CC installment framing
+    if(totalCCOwed>0){
+      verdictParagraphs.push(`You still have ${fmt(totalCCOwed)} in CC installments outstanding. This is structured debt — you knew the total before you bought, and you're paying it down on a fixed schedule. The Melbourne flights and the iPhone aren't impulse purchases you're hiding from. They're planned acquisitions with a known cost and a known end date. Treat them as obligations, not as debt to feel guilty about. Pay on time, every time.`);
+    }
+
+    // Closing honest verdict
+    if(totalAllSaved>0&&wantPct<=60&&plPct<20){
+      verdictParagraphs.push(`The overall picture: a young man running a real financial life — KPR, car, CC installments, savings goals, a trip in the pipeline. It's not simple and it's not small. You're not just surviving each month — you're building toward something. The Melbourne trip, the emergency fund, the wife's birthday — these aren't accidents. They're the result of a plan that's actually working. Keep logging. The honest truth is that you're doing better than you think.`);
+    } else if(plPct>30||wantPct>70){
+      verdictParagraphs.push(`The overall picture is mixed. You're managing real obligations responsibly — the KPR and car payments go out, the CC installments run on time. But the discretionary layer — the PayLater, the wants — is adding friction to a financial structure that's already carrying significant weight. The plan works when you stick to it. The question this year raised is whether the spending habits match the ambition. Melbourne requires saving every month. An emergency fund requires consistency. Both are achievable on your income — but not if wants and PayLater keep absorbing the margin.`);
+    } else {
+      verdictParagraphs.push(`${active.length} months of data. The structural picture is sound: income covers obligations, savings are moving, goals have money behind them. This is what responsible money management looks like from the outside. From the inside it probably still feels tight some months. That's normal at this income and obligation level. What matters is that the direction is right.`);
+    }
+  }
+
+  const verdictHTML=`<div style="background:var(--text);border-radius:var(--radius);padding:20px;color:white;margin-top:4px;">
+    <div style="font-family:'Fraunces',serif;font-size:20px;margin-bottom:3px;">2026 — The honest verdict</div>
+    <div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;">Your year, assessed without filters</div>
+    ${verdictParagraphs.map(p=>`<div style="font-size:13px;color:rgba(255,255,255,.68);line-height:1.95;margin-bottom:12px;">${p}</div>`).join('')}
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:rgba(255,255,255,.25);text-align:center;">Track honestly. Spend intentionally. Save consistently.</div>
+  </div>`;
+
+  el.innerHTML=glance+bars+cats+savingsSection+habitsHTML+improvsHTML+verdictHTML;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════════════════
+function toggleSetup(btn){
+  const homePanel=document.getElementById('panel-home');
+  const isOpen=homePanel&&homePanel.classList.contains('active');
+  if(isOpen){
+    // Close setup — go back to debt tab
+    homePanel.classList.remove('active');
+    btn.classList.remove('active-setup');
+    // Reactivate first real tab
+    const firstTab=document.querySelector('.tabs .tab');
+    if(firstTab){firstTab.classList.add('active');showPanel('debt',firstTab);}
+  } else {
+    // Open setup
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    if(homePanel)homePanel.classList.add('active');
+    btn.classList.add('active-setup');
+  }
+}
+
+function showPanel(id,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  // Close setup mode if open
+  const setupBtn=document.getElementById('setup-btn');
+  if(setupBtn)setupBtn.classList.remove('active-setup');
+  const panel=document.getElementById('panel-'+id);
+  if(panel)panel.classList.add('active');
+  if(el)el.classList.add('active');
+  if(id==='debt'){renderDebt();}
+  if(id==='allocate'){renderAllocate();}
+  if(id==='annual'){renderAnnualSummary();}
+  if(MONTHS.includes(id)){renderMonthSummary(id);updAllSavingsForMonth(id);}
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════════
+function init(){
+  load();
+  syncCfgToUI();
+  updateHeaderDisplay();
+  buildAllocMonthPills();
+  MONTHS.forEach(m=>buildMonthPanel(m));
+  renderAllocate();
+  renderGoalsList();
+
+  // Inject demo data if fresh
+  if(!D.shop||!D.shop.length){
+    D.shop=[
+      // ── JANUARY — Disciplined start. New year energy. Wife birthday Jan 15.
+      {id:1001,name:'Groceries & household supplies',amount:620000,month:'january',cat:'food',fund:'debit',type:'need'},
+      {id:1002,name:'Wife birthday dinner — Skye Dining',amount:1250000,month:'january',cat:'family',fund:'debit',type:'want'},
+      {id:1003,name:'Wife birthday gift (top-up)',amount:850000,month:'january',cat:'family',fund:'debit',type:'want'},
+      {id:1004,name:'Gym membership',amount:350000,month:'january',cat:'sports',fund:'debit',type:'need'},
+      {id:1005,name:'Pertamax / fuel',amount:320000,month:'january',cat:'living',fund:'debit',type:'need'},
+      {id:1006,name:'GrabFood x3',amount:270000,month:'january',cat:'food',fund:'debit',type:'want'},
+      {id:1007,name:'Vitamin & supplements',amount:185000,month:'january',cat:'health',fund:'debit',type:'need'},
+
+      // ── FEBRUARY — Overtime bonus arrives. Feels confident, overspends a bit.
+      {id:2001,name:'Groceries & household',amount:590000,month:'february',cat:'food',fund:'debit',type:'need'},
+      {id:2002,name:'New running shoes — Nike Pegasus',amount:1350000,month:'february',cat:'sports',fund:'debit',type:'want'},
+      {id:2003,name:'Anniversary dinner',amount:980000,month:'february',cat:'family',fund:'debit',type:'want'},
+      {id:2004,name:'GrabFood + weekend food',amount:480000,month:'february',cat:'food',fund:'debit',type:'want'},
+      {id:2005,name:'Fuel',amount:310000,month:'february',cat:'living',fund:'debit',type:'need'},
+      {id:2006,name:'Skincare restock (his)',amount:340000,month:'february',cat:'health',fund:'debit',type:'need'},
+      {id:2007,name:'Steam games (sale)',amount:450000,month:'february',cat:'entertainment',fund:'debit',type:'want'},
+      {id:2008,name:'New polo shirts x3',amount:720000,month:'february',cat:'clothes',fund:'debit',type:'want'},
+
+      // ── MARCH — No bonus. Reality check. Tries to tighten up.
+      {id:3001,name:'Groceries',amount:560000,month:'march',cat:'food',fund:'debit',type:'need'},
+      {id:3002,name:'Fuel',amount:330000,month:'march',cat:'living',fund:'debit',type:'need'},
+      {id:3003,name:'GrabFood x2 + brunch',amount:310000,month:'march',cat:'food',fund:'debit',type:'want'},
+      {id:3004,name:'Gym membership',amount:350000,month:'march',cat:'sports',fund:'debit',type:'need'},
+      {id:3005,name:'Travel adapter + luggage organiser',amount:280000,month:'march',cat:'travel',fund:'debit',type:'need'},
+      {id:3006,name:'Haircut + grooming',amount:150000,month:'march',cat:'health',fund:'debit',type:'need'},
+      {id:3007,name:'Spare phone case',amount:180000,month:'march',cat:'gadgets',fund:'debit',type:'want'},
+
+      // ── APRIL — Big project bonus (3M extra). Saves a chunk but rewards himself too.
+      {id:4001,name:'Groceries & household',amount:610000,month:'april',cat:'food',fund:'debit',type:'need'},
+      {id:4002,name:'Fuel',amount:340000,month:'april',cat:'living',fund:'debit',type:'need'},
+      {id:4003,name:'Gym membership',amount:350000,month:'april',cat:'sports',fund:'debit',type:'need'},
+      {id:4004,name:'New mechanical keyboard',amount:1850000,month:'april',cat:'gadgets',fund:'debit',type:'want'},
+      {id:4005,name:'GrabFood x4 + weekend',amount:520000,month:'april',cat:'food',fund:'debit',type:'want'},
+      {id:4006,name:'Cinema x2 + dates',amount:380000,month:'april',cat:'entertainment',fund:'debit',type:'want'},
+      {id:4007,name:'Sports shorts + t-shirts',amount:490000,month:'april',cat:'clothes',fund:'debit',type:'want'},
+      {id:4008,name:'Vitamin refill',amount:185000,month:'april',cat:'health',fund:'debit',type:'need'},
+
+      // ── MAY — Pre-Melbourne month. Careful, saving hard. But slips on clothes for the trip.
+      {id:5001,name:'Groceries',amount:540000,month:'may',cat:'food',fund:'debit',type:'need'},
+      {id:5002,name:'Fuel',amount:295000,month:'may',cat:'living',fund:'debit',type:'need'},
+      {id:5003,name:'Gym membership',amount:350000,month:'may',cat:'sports',fund:'debit',type:'need'},
+      {id:5004,name:'Melbourne outfit — Uniqlo haul',amount:1650000,month:'may',cat:'clothes',fund:'debit',type:'want'},
+      {id:5005,name:'Travel toiletries & medicine kit',amount:320000,month:'may',cat:'health',fund:'debit',type:'need'},
+      {id:5006,name:'GrabFood x2',amount:220000,month:'may',cat:'food',fund:'debit',type:'want'},
+      {id:5007,name:'Airport parking booking',amount:180000,month:'may',cat:'travel',fund:'debit',type:'need'},
+      {id:5008,name:'Forex — AUD exchange',amount:3200000,month:'may',cat:'travel',fund:'debit',type:'need'},
+
+      // ── JUNE — Melbourne trip month! Big travel spend. Last CC installment for flights.
+      {id:6001,name:'Groceries (pre-trip)',amount:320000,month:'june',cat:'food',fund:'debit',type:'need'},
+      {id:6002,name:'Melbourne — hotel 5 nights',amount:4200000,month:'june',cat:'travel',fund:'debit',type:'want'},
+      {id:6003,name:'Melbourne — dining & cafes',amount:1850000,month:'june',cat:'food',fund:'debit',type:'want'},
+      {id:6004,name:'Melbourne — transport & activities',amount:980000,month:'june',cat:'travel',fund:'debit',type:'want'},
+      {id:6005,name:'Melbourne — souvenirs & shopping',amount:1100000,month:'june',cat:'clothes',fund:'debit',type:'want'},
+      {id:6006,name:'Fuel (post-trip)',amount:290000,month:'june',cat:'living',fund:'debit',type:'need'},
+      {id:6007,name:'Gym membership',amount:350000,month:'june',cat:'sports',fund:'debit',type:'need'},
+
+      // ── JULY — Post-trip. Flights CC done. Quiet recovery month. Very disciplined.
+      {id:7001,name:'Groceries & household',amount:580000,month:'july',cat:'food',fund:'debit',type:'need'},
+      {id:7002,name:'Fuel',amount:310000,month:'july',cat:'living',fund:'debit',type:'need'},
+      {id:7003,name:'Gym membership',amount:350000,month:'july',cat:'sports',fund:'debit',type:'need'},
+      {id:7004,name:'GrabFood x2',amount:195000,month:'july',cat:'food',fund:'debit',type:'want'},
+      {id:7005,name:'Home improvement — shelf & storage',amount:640000,month:'july',cat:'living',fund:'debit',type:'need'},
+      {id:7006,name:'Book: The Psychology of Money',amount:145000,month:'july',cat:'entertainment',fund:'debit',type:'need'},
+      {id:7007,name:'Vitamin & supplements',amount:185000,month:'july',cat:'health',fund:'debit',type:'need'},
+
+      // ── AUGUST — Extra project income 2M. Savings surge. But buys a smartwatch.
+      {id:8001,name:'Groceries & household',amount:600000,month:'august',cat:'food',fund:'debit',type:'need'},
+      {id:8002,name:'Fuel',amount:320000,month:'august',cat:'living',fund:'debit',type:'need'},
+      {id:8003,name:'Gym membership',amount:350000,month:'august',cat:'sports',fund:'debit',type:'need'},
+      {id:8004,name:'Garmin Forerunner smartwatch',amount:3200000,month:'august',cat:'gadgets',fund:'debit',type:'want'},
+      {id:8005,name:'GrabFood x3 + weekend brunch',amount:420000,month:'august',cat:'food',fund:'debit',type:'want'},
+      {id:8006,name:'Haircut + grooming',amount:150000,month:'august',cat:'health',fund:'debit',type:'need'},
+      {id:8007,name:'Couples massage (anniversary prep)',amount:580000,month:'august',cat:'family',fund:'debit',type:'want'},
+
+      // ── SEPTEMBER — Strong month. No big purchases. Savings on fire.
+      {id:9001,name:'Groceries & household',amount:560000,month:'september',cat:'food',fund:'debit',type:'need'},
+      {id:9002,name:'Fuel',amount:300000,month:'september',cat:'living',fund:'debit',type:'need'},
+      {id:9003,name:'Gym membership',amount:350000,month:'september',cat:'sports',fund:'debit',type:'need'},
+      {id:9004,name:'GrabFood x2',amount:180000,month:'september',cat:'food',fund:'debit',type:'want'},
+      {id:9005,name:'New work pants x2',amount:580000,month:'september',cat:'clothes',fund:'debit',type:'need'},
+      {id:9006,name:'Vitamin refill',amount:185000,month:'september',cat:'health',fund:'debit',type:'need'},
+      {id:9007,name:'Date night — dinner',amount:620000,month:'september',cat:'family',fund:'debit',type:'want'},
+
+      // ── OCTOBER — Overtime 1.5M. Best savings month of the year. Mature & controlled.
+      {id:10001,name:'Groceries & household',amount:590000,month:'october',cat:'food',fund:'debit',type:'need'},
+      {id:10002,name:'Fuel',amount:315000,month:'october',cat:'living',fund:'debit',type:'need'},
+      {id:10003,name:'Gym membership',amount:350000,month:'october',cat:'sports',fund:'debit',type:'need'},
+      {id:10004,name:'GrabFood x2',amount:190000,month:'october',cat:'food',fund:'debit',type:'want'},
+      {id:10005,name:'Running shoes refresh — On Cloud',amount:2100000,month:'october',cat:'sports',fund:'debit',type:'want'},
+      {id:10006,name:'Home décor — frame & plants',amount:480000,month:'october',cat:'living',fund:'debit',type:'want'},
+      {id:10007,name:'Vitamin & supplements',amount:185000,month:'october',cat:'health',fund:'debit',type:'need'},
+      {id:10008,name:'Date night — movie + dinner',amount:550000,month:'october',cat:'family',fund:'debit',type:'want'},
+    ];
+
+    D.mandiriSpent={
+      january:620000+1250000+850000+350000+320000+270000+185000,
+      february:590000+1350000+980000+480000+310000+340000+450000+720000,
+      march:560000+330000+310000+350000+280000+150000+180000,
+      april:610000+340000+350000+1850000+520000+380000+490000+185000,
+      may:540000+295000+350000+1650000+320000+220000+180000+3200000,
+      june:320000+4200000+1850000+980000+1100000+290000+350000,
+      july:580000+310000+350000+195000+640000+145000+185000,
+      august:600000+320000+350000+3200000+420000+150000+580000,
+      september:560000+300000+350000+180000+580000+185000+620000,
+      october:590000+315000+350000+190000+2100000+480000+185000+550000,
+    };
+
+    D.extra={
+      february:1500000,
+      april:3000000,
+      august:2000000,
+      october:1500000,
+    };
+    D.extraList={
+      february:[1500000],
+      april:[3000000],
+      august:[2000000],
+      october:[1500000],
+    };
+
+    // ── SAVINGS — realistic arc with ups and downs
+    D.savings={
+      // Wife Birthday Gift (Jan-Mar, target 3.5M)
+      'g1':{
+        january:{total:1200000,log:[1200000]},
+        february:{total:1200000,log:[1200000]},
+        march:{total:1100000,log:[1100000]},
+        // Goal complete by end of March ✓
+      },
+      // Melbourne Trip (Jan-Aug, target 22M)
+      'g2':{
+        january:{total:2750000,log:[2750000]},
+        february:{total:2000000,log:[2000000]},   // slightly under — spent on shoes & anniversary
+        march:{total:2750000,log:[2750000]},
+        april:{total:4500000,log:[4500000]},       // bonus month — big push
+        may:{total:2750000,log:[2750000]},
+        june:{total:2750000,log:[2750000]},
+        july:{total:2200000,log:[2200000]},        // still saving post-trip buffer
+        august:{total:2300000,log:[2300000]},
+        // Melbourne trip happens in June — savings continue as travel buffer / overshoot
+      },
+      // Emergency Fund (Jan onwards, target 12M)
+      emg:{
+        january:{total:750000,log:[750000]},
+        february:{total:500000,log:[500000]},      // lower — spent more this month
+        march:{total:1000000,log:[1000000]},
+        april:{total:2000000,log:[2000000]},       // bonus — put a lot away
+        may:{total:500000,log:[500000]},           // tight — Melbourne prep
+        june:{total:0,log:[]},                     // trip month — skipped
+        july:{total:1500000,log:[1500000]},        // back on track
+        august:{total:1500000,log:[1500000]},
+        september:{total:2000000,log:[2000000]},   // best month
+        october:{total:2000000,log:[2000000]},
+      }
+    };
+
+    // CC installments paid (Melbourne flights 6x, iPhone 12x)
+    D.ccInstPaid={cc1:{0:6,1:10}};  // flights fully paid by Jun, iPhone 10/12 by Oct
+
+    save();
+  }
+
+  MONTHS.forEach(m=>{renderBills(m);updateSum(m);updExtra(m);renderShopInline(m);updAllSavingsForMonth(m);renderMonthSummary(m);});
+  renderAllocate();
+  renderAnnualSummary();
+
+  // Always open Setup first on load
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  const homePanel=document.getElementById('panel-home');
+  const setupBtn=document.getElementById('setup-btn');
+  if(homePanel)homePanel.classList.add('active');
+  if(setupBtn)setupBtn.classList.add('active-setup');
+
+  setTimeout(()=>{
+    document.getElementById('loading').style.display='none';
+  },600);
+}
+
+init();
+</script>
+</body>
+</html>
